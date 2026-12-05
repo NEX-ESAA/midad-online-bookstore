@@ -1,0 +1,13 @@
+{
+    "package": "melbedran/role-permession",
+    "name": "Melbedran-Role-permession",
+    "installed_at": "2026-12-05T01:47:36+00:00",
+    "published": {
+        "config": "/home/nex/Desktop/Midad/config/role-permession.php",
+        "routes": "/home/nex/Desktop/Midad/routes/role-permession.php",
+        "controllers": "/home/nex/Desktop/Midad/app/Http/Controllers/RolePermession",
+        "js": "/home/nex/Desktop/Midad/resources/js/vendor/melbedran-role-permession",
+        "views": "/home/nex/Desktop/Midad/resources/views/vendor/role-permession",
+        "migrations_tag": "role-permession-migrations"
+    }
+}
