@@ -1,0 +1,201 @@
+{
+ "18": {
+  "isbn": "9780262031417",
+  "publisher": "MIT Press",
+  "pages": 1028,
+  "ol_edition": "OL2194069M"
+ },
+ "19": {
+  "isbn": "9780132350884",
+  "publisher": "Prentice Hall",
+  "pages": 431,
+  "ol_edition": "OL26222911M"
+ },
+ "20": {
+  "isbn": "9780135957059",
+  "publisher": "Pragmatic Programmer",
+  "pages": 352,
+  "ol_edition": "OL27533114M"
+ },
+ "21": {
+  "isbn": "9780262011532",
+  "publisher": "MIT Press",
+  "pages": 883,
+  "ol_edition": "OL980232M"
+ },
+ "22": {
+  "isbn": "9780137903955",
+  "publisher": "Prentice Hall/Pearson Education",
+  "pages": 1080,
+  "ol_edition": "OL3702561M"
+ },
+ "23": {
+  "isbn": "9780132856201",
+  "publisher": "Pearson",
+  "pages": null,
+  "ol_edition": "OL25150354M"
+ },
+ "24": {
+  "isbn": "9780471250609",
+  "publisher": "Wiley",
+  "pages": 951,
+  "ol_edition": "OL3704394M"
+ },
+ "25": {
+  "isbn": "9780201485370",
+  "publisher": "Addison-Wesley",
+  "pages": 395,
+  "ol_edition": "OL22173620M"
+ },
+ "26": {
+  "isbn": "9780443066122",
+  "publisher": "Elsevier/Churchill Livingstone",
+  "pages": 1058,
+  "ol_edition": "OL21188090M"
+ },
+ "27": {
+  "isbn": "9781416045748",
+  "publisher": "Saunders/Elsevier",
+  "pages": 1120,
+  "ol_edition": "OL26233100M"
+ },
+ "28": {
+  "isbn": "9781416029731",
+  "publisher": "Saunders",
+  "pages": 960,
+  "ol_edition": "OL9805456M"
+ },
+ "29": {
+  "isbn": "9780323680424",
+  "publisher": "Elsevier",
+  "pages": 712,
+  "ol_edition": "OL35871015M"
+ },
+ "30": {
+  "isbn": "9780781722650",
+  "publisher": "Lippincott/Williams & Wilkins",
+  "pages": 534,
+  "ol_edition": "OL3382977M"
+ },
+ "31": {
+  "isbn": "9780071451536",
+  "publisher": "McGraw-Hill Medical",
+  "pages": 1179,
+  "ol_edition": "OL7300946M"
+ },
+ "32": {
+  "isbn": "9780070323728",
+  "publisher": "McGraw Hill",
+  "pages": null,
+  "ol_edition": "OL9249947M"
+ },
+ "33": null,
+ "34": {
+  "isbn": "9781260226409",
+  "publisher": "McGraw-Hill Education",
+  "pages": 992,
+  "ol_edition": "OL29227355M"
+ },
+ "35": {
+  "isbn": "9780131913455",
+  "publisher": "Pearson/Prentice Hall",
+  "pages": 873,
+  "ol_edition": "OL3307412M"
+ },
+ "36": {
+  "isbn": "9780072383324",
+  "publisher": "Mcgraw-Hill College",
+  "pages": 1056,
+  "ol_edition": "OL9257968M"
+ },
+ "37": {
+  "isbn": "9780072402179",
+  "publisher": "McGraw-Hill Companies",
+  "pages": 866,
+  "ol_edition": "OL9722469M"
+ },
+ "38": {
+  "isbn": "9780073121932",
+  "publisher": "McGraw-Hill Science/Engineering/Math",
+  "pages": 992,
+  "ol_edition": "OL9819328M"
+ },
+ "39": {
+  "isbn": "9780199339136",
+  "publisher": "Oxford University Press\t",
+  "pages": 1488,
+  "ol_edition": "OL26367431M"
+ },
+ "40": {
+  "isbn": "9780534362980",
+  "publisher": "Brooks/Cole Pub Co",
+  "pages": 1120,
+  "ol_edition": "OL7784320M"
+ },
+ "41": {
+  "isbn": "9780134093413",
+  "publisher": "Pearson",
+  "pages": 1488,
+  "ol_edition": "OL26888034M"
+ },
+ "42": {
+  "isbn": "9780321910417",
+  "publisher": "Pearson",
+  "pages": 1248,
+  "ol_edition": "OL28025973M"
+ },
+ "43": {
+  "isbn": "9780201520316",
+  "publisher": "Addison-Wesley",
+  "pages": 624,
+  "ol_edition": "OL1421531M"
+ },
+ "44": {
+  "isbn": "9780805390469",
+  "publisher": "Pearson/Addison-Wesley",
+  "pages": 512,
+  "ol_edition": "OL3436360M"
+ },
+ "51": {
+  "isbn": "9781455586691",
+  "publisher": "Grand Central Publishing",
+  "pages": 295,
+  "ol_edition": "OL26314691M"
+ },
+ "53": {
+  "isbn": "9781400062751",
+  "publisher": "Random House",
+  "pages": 288,
+  "ol_edition": "OL3424024M"
+ },
+ "59": {
+  "isbn": "9780226346816",
+  "publisher": "University of Chicago Press",
+  "pages": 476,
+  "ol_edition": "OL9417553M"
+ },
+ "61": {
+  "isbn": "9780307887894",
+  "publisher": "Crown Business",
+  "pages": 336,
+  "ol_edition": "OL24982481M"
+ },
+ "62": {
+  "isbn": "9780804165259",
+  "publisher": "Random House Audio",
+  "pages": 213,
+  "ol_edition": "OL27546580M"
+ },
+ "63": {
+  "isbn": "9780030982385",
+  "publisher": "Dryden Press",
+  "pages": 797,
+  "ol_edition": "OL1017368M"
+ },
+ "64": {
+  "isbn": "9780066620992",
+  "publisher": "HarperBusiness",
+  "pages": 300,
+  "ol_edition": "OL7293515M"
+ }
+}

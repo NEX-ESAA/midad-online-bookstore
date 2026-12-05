@@ -1,0 +1,92 @@
+# Midad seed catalogue: (category_slug, title, author, year, language, open_library_query or None, price_sar, description)
+# Descriptions are original short blurbs written for this project.
+CATEGORIES = [
+    # slug, name_ar, name_en, description_ar, color
+    ("arabic-novels", "روايات عربية", "Arabic Novels", "أعمال روائية من كلاسيكيات الأدب العربي ورواياته الحديثة.", "#8B3A3A"),
+    ("world-novels", "روايات عالمية مترجمة", "World Fiction", "روائع الأدب العالمي بترجمات عربية.", "#5B3A8B"),
+    ("computer-science", "علوم الحاسب", "Computer Science", "مراجع البرمجة والخوارزميات والذكاء الاصطناعي والشبكات.", "#1F5F8B"),
+    ("medicine", "الطب", "Medicine", "مراجع التشريح ووظائف الأعضاء وعلم الأمراض والصيدلة.", "#1F7A6B"),
+    ("engineering", "الهندسة", "Engineering", "كتب الهندسة الميكانيكية والكهربائية والمدنية.", "#A0522D"),
+    ("science", "العلوم والرياضيات", "Science & Math", "الفيزياء والكيمياء والأحياء والرياضيات.", "#2E7D32"),
+    ("self-development", "تطوير الذات", "Self-Development", "كتب العادات والإنتاجية والتفكير.", "#C27C0E"),
+    ("history", "التاريخ والحضارة", "History & Civilization", "تاريخ العرب والحضارة الإسلامية والعالم.", "#6D4C41"),
+    ("business", "الاقتصاد والأعمال", "Business & Economics", "ريادة الأعمال والإدارة والاقتصاد والمال.", "#37474F"),
+]
+
+BOOKS = [
+    # Arabic novels
+    ("arabic-novels", "بين القصرين", "نجيب محفوظ", 1956, "ar", None, 55, "الجزء الأول من الثلاثية، يرسم حياة أسرة السيد أحمد عبد الجواد في القاهرة بين الحربين، بين سلطة الأب وتحولات المجتمع."),
+    ("arabic-novels", "أولاد حارتنا", "نجيب محفوظ", 1959, "ar", None, 49, "ملحمة رمزية عن حارة يتعاقب عليها الفتوات والحالمون بالعدل، من أكثر أعمال محفوظ إثارة للنقاش."),
+    ("arabic-novels", "اللص والكلاب", "نجيب محفوظ", 1961, "ar", None, 35, "سعيد مهران يخرج من السجن باحثاً عن الانتقام ممن خانوه، في رواية قصيرة مكثفة عن الخيانة والوحدة."),
+    ("arabic-novels", "موسم الهجرة إلى الشمال", "الطيب صالح", 1966, "ar", None, 42, "راوٍ عائد من أوروبا إلى قريته على النيل يلتقي بمصطفى سعيد الغامض، في رواية عن الشرق والغرب والهوية."),
+    ("arabic-novels", "رجال في الشمس", "غسان كنفاني", 1963, "ar", None, 30, "ثلاثة رجال فلسطينيين يحاولون عبور الصحراء إلى الكويت داخل خزان ماء، في نص قصير موجع عن المنفى."),
+    ("arabic-novels", "عزازيل", "يوسف زيدان", 2008, "ar", None, 65, "مخطوطات راهب مصري في القرن الخامس الميلادي تكشف صراعات الإيمان والمعرفة في الإسكندرية القديمة."),
+    ("arabic-novels", "ساق البامبو", "سعود السنعوسي", 2012, "ar", None, 60, "شاب لأب كويتي وأم فلبينية يبحث عن مكانه بين بلدين وثقافتين، رواية عن الانتماء والاختلاف."),
+    ("arabic-novels", "ثلاثية غرناطة", "رضوى عاشور", 1994, "ar", None, 75, "حكاية أسرة أندلسية عبر أجيال بعد سقوط غرناطة، بين التمسك بالهوية ومحاكم التفتيش."),
+    ("arabic-novels", "مدن الملح: التيه", "عبد الرحمن منيف", 1984, "ar", None, 70, "واحة صحراوية تتبدل حياتها مع وصول شركات النفط، الجزء الأول من خماسية منيف الشهيرة."),
+    ("arabic-novels", "ذاكرة الجسد", "أحلام مستغانمي", 1993, "ar", None, 52, "رسام جزائري فقد ذراعه في حرب التحرير يستعيد ذاكرته وحبه ومدينته قسنطينة."),
+    ("arabic-novels", "الأيام", "طه حسين", 1929, "ar", None, 38, "سيرة عميد الأدب العربي منذ طفولته في صعيد مصر حتى الأزهر وباريس، بأسلوب أدبي فريد."),
+    # World fiction (Arabic translations)
+    ("world-novels", "1984", "جورج أورويل", 1949, "ar", None, 45, "عالم يراقب فيه الأخ الأكبر كل شيء، ووينستون سميث يحاول أن يحتفظ بعقله وحريته."),
+    ("world-novels", "الخيميائي", "باولو كويلو", 1988, "ar", None, 40, "راعٍ أندلسي يرحل إلى مصر بحثاً عن كنز، فيكتشف في الطريق معنى الحلم والقدر."),
+    ("world-novels", "مئة عام من العزلة", "غابرييل غارسيا ماركيز", 1967, "ar", None, 68, "سبعة أجيال من آل بوينديا في قرية ماكوندو، رائعة الواقعية السحرية."),
+    ("world-novels", "الجريمة والعقاب", "فيودور دوستويفسكي", 1866, "ar", None, 72, "طالب فقير في سانت بطرسبرغ يرتكب جريمة ثم يغرق في صراع الضمير."),
+    ("world-novels", "البؤساء", "فيكتور هوغو", 1862, "ar", None, 85, "جان فالجان يحاول بدء حياة جديدة بينما يطارده المفتش جافير، ملحمة عن العدالة والرحمة."),
+    ("world-novels", "الشيخ والبحر", "إرنست همنغواي", 1952, "ar", None, 28, "صياد كوبي عجوز يخوض صراعاً طويلاً مع سمكة ضخمة في عرض البحر."),
+    ("world-novels", "الأمير الصغير", "أنطوان دو سانت إكزوبيري", 1943, "ar", None, 25, "طيار تائه في الصحراء يلتقي أميراً صغيراً من كوكب بعيد، حكاية للكبار والصغار."),
+    # Computer science (English editions)
+    ("computer-science", "Introduction to Algorithms", "Thomas H. Cormen", 2009, "en", "Introduction to Algorithms Cormen", 420, "المرجع الأشهر في الخوارزميات وهياكل البيانات، يغطي الترتيب والرسوم البيانية والبرمجة الديناميكية بتحليل دقيق."),
+    ("computer-science", "Clean Code", "Robert C. Martin", 2008, "en", "Clean Code Robert Martin", 180, "دليل عملي لكتابة كود مقروء وسهل الصيانة، مع أمثلة على إعادة الهيكلة وتسمية المتغيرات والدوال."),
+    ("computer-science", "The Pragmatic Programmer", "Andrew Hunt, David Thomas", 1999, "en", "The Pragmatic Programmer Hunt", 165, "نصائح عملية في مهنة البرمجة: من إدارة الأخطاء إلى الأتمتة والتعلم المستمر."),
+    ("computer-science", "Structure and Interpretation of Computer Programs", "Harold Abelson, Gerald Jay Sussman", 1996, "en", "Structure and Interpretation of Computer Programs", 210, "كتاب كلاسيكي من MIT يعلّم التفكير الحسابي والتجريد عبر لغة Scheme."),
+    ("computer-science", "Artificial Intelligence: A Modern Approach", "Stuart Russell, Peter Norvig", 2010, "en", "Artificial Intelligence A Modern Approach Russell", 450, "المرجع الجامعي الأساسي في الذكاء الاصطناعي: البحث والتخطيط والتعلم الآلي والاستدلال."),
+    ("computer-science", "Computer Networking: A Top-Down Approach", "James F. Kurose, Keith W. Ross", 2012, "en", "Computer Networking A Top-Down Approach Kurose", 380, "شرح الشبكات من طبقة التطبيقات نزولاً إلى الطبقة الفيزيائية، مع أمثلة على بروتوكولات الإنترنت."),
+    ("computer-science", "Operating System Concepts", "Abraham Silberschatz", 2012, "en", "Operating System Concepts Silberschatz", 395, "يشرح العمليات والذاكرة وأنظمة الملفات والتزامن، المعروف بكتاب الديناصور."),
+    ("computer-science", "Design Patterns", "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides", 1994, "en", "Design Patterns Elements of Reusable Object-Oriented Software", 230, "ثلاثة وعشرون نمط تصميم للبرمجة كائنية التوجه، من تأليف عصابة الأربعة."),
+    # Medicine
+    ("medicine", "Gray's Anatomy for Students", "Richard Drake", 2009, "en", "Gray's Anatomy for Students Drake", 440, "نسخة الطلاب من المرجع الأشهر في التشريح، مع رسوم توضيحية وحالات سريرية."),
+    ("medicine", "Guyton and Hall Textbook of Medical Physiology", "John E. Hall", 2010, "en", "Guyton and Hall Textbook of Medical Physiology", 460, "المرجع المعتمد في علم وظائف الأعضاء لطلاب الطب، من الخلية إلى أجهزة الجسم."),
+    ("medicine", "Robbins Basic Pathology", "Vinay Kumar", 2012, "en", "Robbins Basic Pathology", 410, "أساسيات علم الأمراض: آليات المرض والتغيرات النسيجية لكل جهاز."),
+    ("medicine", "Netter's Atlas of Human Anatomy", "Frank H. Netter", 2010, "en", "Atlas of Human Anatomy Netter", 390, "أطلس تشريحي بلوحات فرانك نيتر الشهيرة، رفيق طلاب الطب في المعامل."),
+    ("medicine", "Lippincott Illustrated Reviews: Biochemistry", "Denise R. Ferrier", 2013, "en", "Lippincott Illustrated Reviews Biochemistry", 260, "مراجعة مصورة للكيمياء الحيوية الطبية، مناسبة للامتحانات والمراجعة السريعة."),
+    ("medicine", "Basic and Clinical Pharmacology", "Bertram G. Katzung", 2011, "en", "Basic and Clinical Pharmacology Katzung", 430, "علم الأدوية من الأساسيات إلى التطبيق السريري، مرتب حسب أجهزة الجسم."),
+    ("medicine", "Harrison's Principles of Internal Medicine", "Dan L. Longo", 2011, "en", "Harrison's Principles of Internal Medicine", 690, "المرجع الموسوعي في الطب الباطني للأطباء والمقيمين."),
+    # Engineering
+    ("engineering", "Engineering Mechanics: Statics", "J. L. Meriam, L. G. Kraige", 2011, "en", "Engineering Mechanics Statics Meriam", 310, "مبادئ الاستاتيكا للمهندسين: القوى والعزوم والاتزان مع مسائل محلولة."),
+    ("engineering", "Fundamentals of Electric Circuits", "Charles K. Alexander, Matthew N. O. Sadiku", 2012, "en", "Fundamentals of Electric Circuits Alexander Sadiku", 340, "تحليل الدوائر الكهربائية خطوة بخطوة، من قوانين كيرشوف إلى دوائر التيار المتردد."),
+    ("engineering", "Mechanics of Materials", "Russell C. Hibbeler", 2011, "en", "Mechanics of Materials Hibbeler", 330, "الإجهاد والانفعال والانحناء والالتواء في العناصر الإنشائية."),
+    ("engineering", "Thermodynamics: An Engineering Approach", "Yunus A. Cengel, Michael A. Boles", 2010, "en", "Thermodynamics An Engineering Approach Cengel", 360, "قوانين الديناميكا الحرارية وتطبيقاتها في المحركات والتبريد ومحطات القوى."),
+    ("engineering", "Fluid Mechanics", "Frank M. White", 2010, "en", "Fluid Mechanics Frank White", 350, "ميكانيكا الموائع للمهندسين: الضغط والجريان والطبقات الحدية."),
+    ("engineering", "Shigley's Mechanical Engineering Design", "Richard G. Budynas", 2010, "en", "Shigley's Mechanical Engineering Design", 380, "تصميم عناصر الآلات: المحاور والتروس والمحامل واللوالب."),
+    ("engineering", "Microelectronic Circuits", "Adel S. Sedra, Kenneth C. Smith", 2009, "en", "Microelectronic Circuits Sedra Smith", 370, "الدوائر الإلكترونية الدقيقة من الثنائيات والترانزستورات إلى المضخمات."),
+    # Science & math
+    ("science", "Calculus: Early Transcendentals", "James Stewart", 2011, "en", "Calculus Early Transcendentals Stewart", 320, "مرجع التفاضل والتكامل الأكثر استخداماً في الجامعات، بأمثلة وتمارين متدرجة."),
+    ("science", "Campbell Biology", "Jane B. Reece", 2010, "en", "Campbell Biology Reece", 400, "مرجع الأحياء العام: الخلية والوراثة والتطور والبيئة."),
+    ("science", "Chemistry: The Central Science", "Theodore L. Brown", 2011, "en", "Chemistry The Central Science Brown", 380, "أساسيات الكيمياء العامة للسنة الجامعية الأولى."),
+    ("science", "Linear Algebra and Its Applications", "David C. Lay", 2011, "en", "Linear Algebra and Its Applications David Lay", 290, "الجبر الخطي بتطبيقات في الهندسة والحاسب والاقتصاد."),
+    ("science", "The Feynman Lectures on Physics", "Richard P. Feynman", 1963, "en", "The Feynman Lectures on Physics", 350, "محاضرات فاينمان الشهيرة في الفيزياء، بأسلوبه المميز في تبسيط المفاهيم."),
+    ("science", "تاريخ موجز للزمن", "ستيفن هوكينغ", 1988, "ar", None, 48, "رحلة مبسطة في الكون: الانفجار العظيم والثقوب السوداء وطبيعة الزمن."),
+    ("science", "الكون", "كارل ساغان", 1980, "ar", None, 55, "جولة شيقة في تاريخ العلم واستكشاف الفضاء، مأخوذة من السلسلة التلفزيونية الشهيرة."),
+    # Self development
+    ("self-development", "العادات الذرية", "جيمس كلير", 2018, "ar", None, 58, "كيف تصنع تغييرات صغيرة نتائج كبيرة: نظام عملي لبناء العادات الجيدة والتخلص من السيئة."),
+    ("self-development", "العادات السبع للناس الأكثر فعالية", "ستيفن كوفي", 1989, "ar", None, 52, "سبع عادات للفعالية الشخصية والمهنية، من المبادرة إلى التجديد المستمر."),
+    ("self-development", "لا تحزن", "عائض القرني", 2002, "ar", None, 40, "تأملات ونصائح لمواجهة القلق والحزن بالتفاؤل والإيمان."),
+    ("self-development", "التفكير السريع والبطيء", "دانيال كانمان", 2011, "ar", None, 62, "نظاما التفكير في العقل البشري وكيف تقودنا الانحيازات إلى قرارات خاطئة."),
+    ("self-development", "Deep Work", "Cal Newport", 2016, "en", "Deep Work Cal Newport", 85, "كيف تنجز عملاً مركزاً عالي القيمة في عالم مليء بالمشتتات."),
+    ("self-development", "فن اللامبالاة", "مارك مانسون", 2016, "ar", None, 45, "مقاربة صريحة لعيش حياة جيدة عبر اختيار ما يستحق الاهتمام فعلاً."),
+    ("self-development", "Mindset: The New Psychology of Success", "Carol S. Dweck", 2006, "en", "Mindset The New Psychology of Success Dweck", 80, "عقلية النمو مقابل العقلية الثابتة، وأثرهما في التعلم والعمل والعلاقات."),
+    # History
+    ("history", "مقدمة ابن خلدون", "عبد الرحمن بن خلدون", 1377, "ar", None, 90, "المقدمة الشهيرة في علم العمران والاجتماع وفلسفة التاريخ."),
+    ("history", "تاريخ العرب", "فيليب حتي", 1937, "ar", None, 95, "تاريخ شامل للعرب من الجاهلية حتى العصر العثماني."),
+    ("history", "شمس العرب تسطع على الغرب", "زيغريد هونكه", 1960, "ar", None, 60, "أثر الحضارة العربية في أوروبا في الطب والفلك والرياضيات والفنون."),
+    ("history", "العاقل: تاريخ مختصر للنوع البشري", "يوفال نوح هراري", 2011, "ar", None, 68, "قصة الإنسان من الصيد والجمع إلى الثورة الزراعية والعلمية."),
+    ("history", "الإسلام بين الشرق والغرب", "علي عزت بيغوفيتش", 1984, "ar", None, 58, "قراءة فكرية في الدين والثقافة والحضارة من منظور مقارن."),
+    ("history", "The Venture of Islam", "Marshall G. S. Hodgson", 1974, "en", "The Venture of Islam Hodgson", 210, "دراسة أكاديمية واسعة لتاريخ الحضارة الإسلامية وضميرها."),
+    # Business
+    ("business", "الأب الغني والأب الفقير", "روبرت كيوساكي", 1997, "ar", None, 45, "دروس في الثقافة المالية والأصول والخصوم من قصة أبوين مختلفين."),
+    ("business", "The Lean Startup", "Eric Ries", 2011, "en", "The Lean Startup Eric Ries", 95, "منهجية بناء الشركات الناشئة بالتجربة السريعة والتعلم المثبت."),
+    ("business", "Zero to One", "Peter Thiel", 2014, "en", "Zero to One Peter Thiel", 90, "كيف تبني شركة تصنع شيئاً جديداً بدل تكرار الموجود."),
+    ("business", "Principles of Economics", "N. Gregory Mankiw", 2011, "en", "Principles of Economics Mankiw", 340, "مبادئ الاقتصاد الجزئي والكلي بأسلوب واضح وأمثلة واقعية."),
+    ("business", "Good to Great", "Jim Collins", 2001, "en", "Good to Great Jim Collins", 98, "ما الذي يجعل بعض الشركات تقفز من الجيد إلى العظيم؟ دراسة مبنية على البيانات."),
+    ("business", "من الذي حرك قطعة الجبن الخاصة بي؟", "سبنسر جونسون", 1998, "ar", None, 30, "قصة رمزية قصيرة عن التعامل مع التغيير في العمل والحياة."),
+]

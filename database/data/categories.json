@@ -1,0 +1,65 @@
+[
+ {
+  "slug": "arabic-novels",
+  "name": "روايات عربية",
+  "name_en": "Arabic Novels",
+  "description": "أعمال روائية من كلاسيكيات الأدب العربي ورواياته الحديثة.",
+  "color": "#8B3A3A"
+ },
+ {
+  "slug": "world-novels",
+  "name": "روايات عالمية مترجمة",
+  "name_en": "World Fiction",
+  "description": "روائع الأدب العالمي بترجمات عربية.",
+  "color": "#5B3A8B"
+ },
+ {
+  "slug": "computer-science",
+  "name": "علوم الحاسب",
+  "name_en": "Computer Science",
+  "description": "مراجع البرمجة والخوارزميات والذكاء الاصطناعي والشبكات.",
+  "color": "#1F5F8B"
+ },
+ {
+  "slug": "medicine",
+  "name": "الطب",
+  "name_en": "Medicine",
+  "description": "مراجع التشريح ووظائف الأعضاء وعلم الأمراض والصيدلة.",
+  "color": "#1F7A6B"
+ },
+ {
+  "slug": "engineering",
+  "name": "الهندسة",
+  "name_en": "Engineering",
+  "description": "كتب الهندسة الميكانيكية والكهربائية والمدنية.",
+  "color": "#A0522D"
+ },
+ {
+  "slug": "science",
+  "name": "العلوم والرياضيات",
+  "name_en": "Science & Math",
+  "description": "الفيزياء والكيمياء والأحياء والرياضيات.",
+  "color": "#2E7D32"
+ },
+ {
+  "slug": "self-development",
+  "name": "تطوير الذات",
+  "name_en": "Self-Development",
+  "description": "كتب العادات والإنتاجية والتفكير.",
+  "color": "#C27C0E"
+ },
+ {
+  "slug": "history",
+  "name": "التاريخ والحضارة",
+  "name_en": "History & Civilization",
+  "description": "تاريخ العرب والحضارة الإسلامية والعالم.",
+  "color": "#6D4C41"
+ },
+ {
+  "slug": "business",
+  "name": "الاقتصاد والأعمال",
+  "name_en": "Business & Economics",
+  "description": "ريادة الأعمال والإدارة والاقتصاد والمال.",
+  "color": "#37474F"
+ }
+]

@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Raw Open Library downloads (processed copies live in public/images/covers)
+/database/tools/covers/
+__pycache__/
