@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Roles') — Role Permissions</title>
+    <title>@yield('title', __('Roles')) — {{ __('Midad') }}</title>
     <style>
         :root {
             --rp-bg: #f3f5f7;
@@ -12,23 +12,26 @@
             --rp-ink: #1a2332;
             --rp-muted: #5b6b7c;
             --rp-line: #d8dee6;
-            --rp-accent: #0f6b5c;
-            --rp-accent-soft: #e6f4f1;
+            --rp-accent: #1b2f4d;
+            --rp-accent-soft: #eef3f9;
             --rp-danger: #b42318;
             --rp-danger-soft: #fef3f2;
             --rp-warn: #b54708;
             --rp-radius: 12px;
             --rp-shadow: 0 1px 2px rgba(26, 35, 50, 0.06), 0 8px 24px rgba(26, 35, 50, 0.04);
-            --rp-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            --rp-font: "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif;
         }
 
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; src: url("{{ asset('fonts/IBMPlexSansArabic-Regular.ttf') }}") format("truetype"); }
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 600; src: url("{{ asset('fonts/IBMPlexSansArabic-SemiBold.ttf') }}") format("truetype"); }
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; src: url("{{ asset('fonts/IBMPlexSansArabic-Bold.ttf') }}") format("truetype"); }
         * { box-sizing: border-box; }
         body {
             margin: 0;
             font-family: var(--rp-font);
             color: var(--rp-ink);
             background:
-                radial-gradient(1200px 500px at 10% -10%, #d9efe9 0%, transparent 55%),
+                radial-gradient(1200px 500px at 10% -10%, #f9ecc2 0%, transparent 55%),
                 radial-gradient(900px 400px at 100% 0%, #e8eef5 0%, transparent 50%),
                 var(--rp-bg);
             min-height: 100vh;
@@ -53,7 +56,7 @@
         }
         .rp-nav a:hover, .rp-nav a.is-active {
             color: var(--rp-accent); background: var(--rp-accent-soft);
-            border-color: #c5e4dd; text-decoration: none;
+            border-color: #d6e2f0; text-decoration: none;
         }
 
         .rp-card {
@@ -91,11 +94,11 @@
             margin-bottom: 16px; padding: 12px 14px; border-radius: 10px;
             background: var(--rp-danger-soft); color: var(--rp-danger); border: 1px solid #f5c2c0;
         }
-        .rp-errors ul { margin: 0; padding-left: 18px; }
+        .rp-errors ul { margin: 0; padding-inline-start: 18px; }
 
         table.rp-table { width: 100%; border-collapse: collapse; }
         .rp-table th, .rp-table td {
-            text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--rp-line);
+            text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--rp-line);
             vertical-align: middle;
         }
         .rp-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--rp-muted); }
@@ -153,23 +156,24 @@
     <div class="rp-shell">
         <header class="rp-top">
             <div class="rp-brand">
-                <strong>Role Permissions</strong>
-                <span>Manage roles & abilities</span>
+                <strong>{{ __('Roles & permissions') }}</strong>
+                <span>{{ __('Midad admin panel') }}</span>
             </div>
             <nav class="rp-nav">
                 <a href="{{ route(config('role-permession.ui.route_name_prefix', 'role-permession.').'roles.index') }}"
                    class="{{ request()->routeIs(config('role-permession.ui.route_name_prefix', 'role-permession.').'roles.*') ? 'is-active' : '' }}">
-                    Roles
+                    {{ __('Roles') }}
                 </a>
                 <a href="{{ route(config('role-permession.ui.route_name_prefix', 'role-permession.').'users.index') }}"
                    class="{{ request()->routeIs(config('role-permession.ui.route_name_prefix', 'role-permession.').'users.*') ? 'is-active' : '' }}">
-                    Assign users
+                    {{ __('Assign roles') }}
                 </a>
+                <a href="{{ route('admin.dashboard') }}">{{ __('Back to admin panel') }}</a>
             </nav>
         </header>
 
         @if (session('role_permession_success'))
-            <div class="rp-alert">{{ session('role_permession_success') }}</div>
+            <div class="rp-alert">{{ __(session('role_permession_success')) }}</div>
         @endif
 
         @if ($errors->any())

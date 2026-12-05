@@ -1,14 +1,14 @@
 @extends('role-permession::layouts.ui')
 
-@section('title', 'Edit role')
+@section('title', __('Edit role'))
 
 @section('content')
     @php $namePrefix = config('role-permession.ui.route_name_prefix', 'role-permession.'); @endphp
 
     <div class="rp-card">
         <div class="rp-card-head">
-            <h1>Edit role: {{ $role->name }}</h1>
-            <a class="rp-btn rp-btn-secondary" href="{{ route($namePrefix.'roles.index') }}">Back</a>
+            <h1>{{ __('Edit role') }}: {{ $role->name }}</h1>
+            <a class="rp-btn rp-btn-secondary" href="{{ route($namePrefix.'roles.index') }}">{{ __('Back') }}</a>
         </div>
         <div class="rp-card-body">
             <form method="POST" action="{{ route($namePrefix.'roles.update', $role) }}">
@@ -16,8 +16,8 @@
                 @method('PUT')
                 @include('role-permession::roles._form')
                 <div class="rp-footer-actions">
-                    <button type="submit" class="rp-btn rp-btn-primary">Save changes</button>
-                    <a class="rp-btn rp-btn-secondary" href="{{ route($namePrefix.'roles.index') }}">Cancel</a>
+                    <button type="submit" class="rp-btn rp-btn-primary">{{ __('Save changes') }}</button>
+                    <a class="rp-btn rp-btn-secondary" href="{{ route($namePrefix.'roles.index') }}">{{ __('Cancel') }}</a>
                 </div>
             </form>
         </div>

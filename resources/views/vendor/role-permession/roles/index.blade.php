@@ -1,26 +1,26 @@
 @extends('role-permession::layouts.ui')
 
-@section('title', 'Roles')
+@section('title', __('Roles'))
 
 @section('content')
     <div class="rp-card">
         <div class="rp-card-head">
-            <h1>Roles</h1>
+            <h1>{{ __('Roles') }}</h1>
             @canAbility('roles.create')
                 <a class="rp-btn rp-btn-primary" href="{{ route(config('role-permession.ui.route_name_prefix', 'role-permession.').'roles.create') }}">
-                    New role
+                    {{ __('New role') }}
                 </a>
             @endcanAbility
         </div>
 
         @if ($roles->isEmpty())
-            <div class="rp-empty">No roles yet. Create the first role to assign abilities.</div>
+            <div class="rp-empty">{{ __('No roles yet. Create the first role to assign abilities.') }}</div>
         @else
             <table class="rp-table">
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>Abilities</th>
+                        <th>{{ __('Name') }}</th>
+                        <th>{{ __('Abilities') }}</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -34,16 +34,16 @@
                                     @canAbility('roles.update')
                                         <a class="rp-btn rp-btn-secondary rp-btn-sm"
                                            href="{{ route(config('role-permession.ui.route_name_prefix', 'role-permession.').'roles.edit', $role) }}">
-                                            Edit
+                                            {{ __('Edit') }}
                                         </a>
                                     @endcanAbility
                                     @canAbility('roles.delete')
                                         <form method="POST"
                                               action="{{ route(config('role-permession.ui.route_name_prefix', 'role-permession.').'roles.destroy', $role) }}"
-                                              onsubmit="return confirm('Delete this role?')">
+                                              onsubmit="return confirm('{{ __('Delete this role?') }}')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rp-btn rp-btn-danger rp-btn-sm">Delete</button>
+                                            <button type="submit" class="rp-btn rp-btn-danger rp-btn-sm">{{ __('Delete') }}</button>
                                         </form>
                                     @endcanAbility
                                 </div>

@@ -23,7 +23,7 @@ class OrderController extends Controller
                     ->where('number', 'like', '%'.$request->input('q').'%')
                     ->orWhere('ship_recipient', 'like', '%'.$request->input('q').'%')))
                 ->latest()->paginate(15)->withQueryString(),
-            'statusCounts' => Order::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status'),
+            'statusCounts' => Order::selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status'),
         ]);
     }
 

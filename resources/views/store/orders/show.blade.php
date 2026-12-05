@@ -68,7 +68,7 @@
             <div class="card p-5 text-sm">
                 <h2 class="mb-2 font-bold">{{ __('Payment') }}</h2>
                 <p>{{ $order->payment_method === 'card' ? __('Credit / debit card') : __('Cash on delivery') }} — <x-status-badge :status="$order->payment_status" /></p>
-                @if ($order->card_last4)<p class="mt-1 text-stone-500" dir="ltr" style="text-align: start">•••• {{ $order->card_last4 }} · {{ $order->payment_reference }}</p>@endif
+                @if ($order->card_last4)<p class="mt-1 text-stone-500"><bdi>•••• {{ $order->card_last4 }} · {{ $order->payment_reference }}</bdi></p>@endif
             </div>
             <div class="card p-5 text-sm">
                 <h2 class="mb-2 font-bold">{{ __('Shipping address') }}</h2>

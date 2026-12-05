@@ -13,7 +13,7 @@
                 <tbody class="divide-y divide-stone-100">
                     @foreach ($orders as $order)
                         <tr class="hover:bg-stone-50">
-                            <td class="font-mono font-semibold" dir="ltr" style="text-align: start">{{ $order->number }}</td>
+                            <td class="font-mono font-semibold"><bdi>{{ $order->number }}</bdi></td>
                             <td class="whitespace-nowrap">{{ $order->created_at->translatedFormat('j M Y') }}</td>
                             <td>{{ $order->items_count }}</td>
                             <td class="whitespace-nowrap font-semibold">{{ money($order->total) }}</td>

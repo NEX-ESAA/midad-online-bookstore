@@ -3,19 +3,19 @@
 @endphp
 
 <div class="rp-field">
-    <label for="name">Role name</label>
-    <input id="name" type="text" name="name" value="{{ old('name', $role->name ?? '') }}" required maxlength="255" placeholder="e.g. Editor">
+    <label for="name">{{ __('Role name') }}</label>
+    <input id="name" type="text" name="name" value="{{ old('name', $role->name ?? '') }}" required maxlength="255" placeholder="{{ __('e.g. Sales staff') }}">
 </div>
 
 <div class="rp-field">
-    <label>Abilities</label>
+    <label>{{ __('Abilities') }}</label>
     <p style="margin:0 0 12px;color:var(--rp-muted);font-size:0.92rem;">
-        Choose <strong>Allow</strong>, <strong>Deny</strong>, or leave as <strong>Inherit</strong> (not stored).
+        {{ __('Choose Allow or Deny for each ability, or leave it as Inherit (not stored).') }}
     </p>
 
     @foreach ($grouped as $group => $abilities)
         <div class="rp-group">
-            <div class="rp-group-title">{{ $group }}</div>
+            <div class="rp-group-title">{{ __($group) }}</div>
             @foreach ($abilities as $code => $label)
                 @php
                     $current = old("abilities.$code", $selected[$code] ?? 'inherit');
@@ -27,15 +27,15 @@
                     </div>
                     <label class="rp-choice">
                         <input type="radio" name="abilities[{{ $code }}]" value="allow" @checked($current === 'allow')>
-                        Allow
+                        {{ __('Allow') }}
                     </label>
                     <label class="rp-choice">
                         <input type="radio" name="abilities[{{ $code }}]" value="deny" @checked($current === 'deny')>
-                        Deny
+                        {{ __('Deny') }}
                     </label>
                     <label class="rp-choice">
                         <input type="radio" name="abilities[{{ $code }}]" value="inherit" @checked($current === 'inherit')>
-                        Inherit
+                        {{ __('Inherit') }}
                     </label>
                 </div>
             @endforeach

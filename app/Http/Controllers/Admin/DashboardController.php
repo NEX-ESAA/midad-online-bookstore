@@ -35,7 +35,7 @@ class DashboardController extends Controller
                 'low_stock' => Book::lowStock()->count(),
                 'pending_reviews' => Review::where('is_approved', false)->count(),
             ],
-            'statusCounts' => Order::select('status', DB::raw('count(*) as total'))->groupBy('status')->pluck('total', 'status'),
+            'statusCounts' => Order::selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status'),
             'chart' => $days->map(fn ($d) => ['day' => $d, 'revenue' => (float) ($daily[$d]->revenue ?? 0), 'orders' => (int) ($daily[$d]->orders ?? 0)]),
             'lowStock' => Book::lowStock()->orderBy('stock')->limit(8)->get(),
             'latestOrders' => Order::with('user')->latest()->limit(8)->get(),

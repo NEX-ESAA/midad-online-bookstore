@@ -82,10 +82,15 @@ class CategoryController extends Controller
             'color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
-        $data['slug'] = $data['slug'] ?: (Str::slug($data['name_en'] ?? '') ?: 'category-'.Str::lower(Str::random(6)));
+        $slug = ($data['slug'] ?? null) ?: Str::slug($data['name_en'] ?? '');
+        if (! $slug || Category::where('slug', $slug)->whereKeyNot($category?->id)->exists()) {
+            $slug = ($slug ?: 'category').'-'.Str::lower(Str::random(4));
+        }
+        $data['slug'] = $slug;
+        $data['sort_order'] = $data['sort_order'] ?? 0;
         unset($data['name_en']);
 
-        return $data + ['is_active' => $request->boolean('is_active'), 'sort_order' => 0];
+        return $data + ['is_active' => $request->boolean('is_active')];
     }
 
     /** The Arabic name lives in the table; Multira keeps the English one in lang/en.json. */

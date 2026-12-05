@@ -1,27 +1,27 @@
 @extends('role-permession::layouts.ui')
 
-@section('title', 'Assign users')
+@section('title', __('Assign users'))
 
 @section('content')
     @php $namePrefix = config('role-permession.ui.route_name_prefix', 'role-permession.'); @endphp
 
     <div class="rp-card">
         <div class="rp-card-head">
-            <h1>Assign roles to users</h1>
+            <h1>{{ __('Assign roles to users') }}</h1>
             <form method="GET" action="{{ route($namePrefix.'users.index') }}" class="rp-search">
-                <input type="search" name="q" value="{{ $q }}" placeholder="Search name or email">
-                <button type="submit" class="rp-btn rp-btn-secondary">Search</button>
+                <input type="search" name="q" value="{{ $q }}" placeholder="{{ __('Search name or email') }}">
+                <button type="submit" class="rp-btn rp-btn-secondary">{{ __('Search') }}</button>
             </form>
         </div>
 
         @if ($users->isEmpty())
-            <div class="rp-empty">No users found.</div>
+            <div class="rp-empty">{{ __('No users found.') }}</div>
         @else
             <table class="rp-table">
                 <thead>
                     <tr>
-                        <th>User</th>
-                        <th>Roles</th>
+                        <th>{{ __('User') }}</th>
+                        <th>{{ __('Roles') }}</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -50,7 +50,7 @@
                                                 {{ $role->name }}
                                             </label>
                                         @empty
-                                            <span class="rp-chip">No roles yet</span>
+                                            <span class="rp-chip">{{ __('No roles yet') }}</span>
                                         @endforelse
                                     </div>
                                 </form>
@@ -58,7 +58,7 @@
                             <td>
                                 @if ($roles->isNotEmpty())
                                     <button type="submit" form="user-roles-{{ $user->getKey() }}" class="rp-btn rp-btn-primary rp-btn-sm">
-                                        Save
+                                        {{ __('Save') }}
                                     </button>
                                 @endif
                             </td>
