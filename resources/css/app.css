@@ -19,6 +19,23 @@
     .table-base { @apply min-w-full divide-y divide-stone-200 text-sm; }
     .table-base th { @apply bg-stone-50 px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide text-stone-500; }
     .table-base td { @apply px-4 py-3 align-middle; }
+
+    /* Admin panel: TailAdmin look (MIT), scoped to <body class="admin"> so the store keeps its own style. */
+    .admin .card { @apply rounded-2xl border-gray-200 shadow-none; }
+    .admin .btn { @apply rounded-lg shadow-theme-xs; }
+    .admin .btn-primary { @apply bg-brand-500 hover:bg-brand-600 focus-visible:ring-brand-500; }
+    .admin .btn-outline { @apply border-gray-300 text-gray-700 hover:bg-gray-50 hover:text-gray-800 focus-visible:ring-brand-300; }
+    .admin .input { @apply rounded-lg border-gray-300 px-4 py-2.5 text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10; }
+    .admin .label { @apply mb-1.5 text-gray-700; }
+    .admin .badge { @apply rounded-full px-2.5 py-0.5 text-theme-xs font-medium; }
+    .admin .table-base { @apply divide-gray-100; }
+    .admin .table-base th { @apply border-b border-gray-100 bg-transparent py-3 text-theme-xs font-medium normal-case tracking-normal text-gray-500; }
+    .admin .table-base td { @apply py-3.5 text-theme-sm text-gray-700; }
+    .admin .tab { @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-theme-sm font-medium text-gray-500 transition hover:text-gray-900; }
+    .admin .tab-active { @apply bg-white text-gray-900 shadow-theme-xs; }
+    .menu-item { @apply relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-theme-sm font-medium transition; }
+    .menu-item-active { @apply bg-brand-50 text-brand-500; }
+    .menu-item-inactive { @apply text-gray-700 hover:bg-gray-100 hover:text-gray-900; }
 }
 
 [x-cloak] { display: none !important; }

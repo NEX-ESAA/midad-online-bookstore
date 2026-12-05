@@ -6,15 +6,15 @@
     <div class="card overflow-x-auto">
         <table class="table-base">
             <thead><tr><th>{{ __('Name') }}</th><th>{{ __('Email') }}</th><th>{{ __('Role') }}</th><th>{{ __('Orders') }}</th><th>{{ __('Spent') }}</th><th>{{ __('Joined') }}</th><th>{{ __('Status') }}</th><th></th></tr></thead>
-            <tbody class="divide-y divide-stone-100">
+            <tbody class="divide-y divide-gray-100">
                 @foreach ($users as $user)
-                    <tr class="hover:bg-stone-50">
+                    <tr class="hover:bg-gray-50">
                         <td class="font-medium">{{ $user->name }}</td>
                         <td ><bdi>{{ $user->email }}</bdi></td>
                         <td>
-                            @if ($user->super_admin)<span class="badge bg-ink-800 text-white">{{ __('Super admin') }}</span>
+                            @if ($user->super_admin)<span class="badge bg-brand-500 text-white">{{ __('Super admin') }}</span>
                             @else
-                                @forelse ($user->roles as $role)<span class="badge bg-ink-100 text-ink-800">{{ $role->name }}</span>@empty<span class="text-stone-400">{{ __('Customer') }}</span>@endforelse
+                                @forelse ($user->roles as $role)<span class="badge bg-brand-50 text-brand-500">{{ $role->name }}</span>@empty<span class="text-gray-400">{{ __('Customer') }}</span>@endforelse
                             @endif
                         </td>
                         <td>{{ $user->orders_count }}</td>

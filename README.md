@@ -79,6 +79,7 @@ php artisan test                   # تشغيل الاختبارات (59 اخت�
 
 Laravel 12، وBreeze (Blade)، وTailwind CSS، وAlpine.js، وVite، وSQLite.
 الترجمة بحزمة `melbedran/multira`، والأدوار والصلاحيات بحزمة `melbedran/role-permession`.
+تصميم لوحة التحكم مأخوذ من قالب [TailAdmin](https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template) المجاني (ترخيص MIT)، والرسوم البيانية بمكتبة [ApexCharts](https://apexcharts.com) (ترخيص MIT).
 وهي التقنيات نفسها في المشروع المرجعي.
 
 ## مصادر الصور والخطوط

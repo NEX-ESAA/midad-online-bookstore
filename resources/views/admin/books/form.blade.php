@@ -47,18 +47,18 @@
         <aside class="grid h-fit gap-4">
             <div class="card p-5" x-data="{ preview: '{{ $book->exists ? $book->coverUrl() : '' }}' }">
                 <h2 class="mb-3 font-semibold">{{ __('Cover image') }}</h2>
-                <div class="mb-3 grid aspect-[2/3] place-items-center overflow-hidden rounded-lg bg-stone-100">
+                <div class="mb-3 grid aspect-[2/3] place-items-center overflow-hidden rounded-lg bg-gray-100">
                     <img x-show="preview" src="{{ $book->exists ? $book->coverUrl() : '' }}" :src="preview" alt="" class="h-full w-full object-cover">
-                    <span x-show="!preview" class="text-sm text-stone-400">{{ __('No cover yet') }}</span>
+                    <span x-show="!preview" class="text-sm text-gray-400">{{ __('No cover yet') }}</span>
                 </div>
-                <input type="file" name="cover_file" accept="image/jpeg,image/png,image/webp" class="block w-full text-sm file:me-3 file:rounded-lg file:border-0 file:bg-ink-50 file:px-3 file:py-2 file:text-ink-700"
+                <input type="file" name="cover_file" accept="image/jpeg,image/png,image/webp" class="block w-full text-sm file:me-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-brand-500"
                        @change="preview = $event.target.files[0] ? URL.createObjectURL($event.target.files[0]) : preview" aria-label="{{ __('Cover image') }}">
-                <p class="mt-1 text-xs text-stone-500">{{ __('JPG, PNG or WebP, up to 4 MB.') }}</p>
+                <p class="mt-1 text-xs text-gray-500">{{ __('JPG, PNG or WebP, up to 4 MB.') }}</p>
                 <x-input-error :messages="$errors->get('cover_file')" class="mt-1" />
             </div>
             <div class="card grid gap-3 p-5">
-                <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $book->is_active)) class="rounded text-ink-700"> {{ __('Visible in the store') }}</label>
-                <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $book->is_featured)) class="rounded text-ink-700"> {{ __("Show in editors' picks") }}</label>
+                <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $book->is_active)) class="rounded text-brand-500"> {{ __('Visible in the store') }}</label>
+                <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $book->is_featured)) class="rounded text-brand-500"> {{ __("Show in editors' picks") }}</label>
                 <button class="btn-primary">{{ __('Save') }}</button>
                 <a href="{{ route('admin.books.index') }}" class="btn-outline">{{ __('Cancel') }}</a>
             </div>

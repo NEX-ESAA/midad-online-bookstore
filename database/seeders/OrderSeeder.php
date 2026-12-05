@@ -54,6 +54,17 @@ class OrderSeeder extends Seeder
             $this->makeOrder($customer, $items, $status, mt_rand(0, 1) ? 'card' : 'cod', now()->subDays($daysAgo)->setTime(mt_rand(8, 22), mt_rand(0, 59)));
         }
 
+        // A year of finished orders before that, growing month by month, so the dashboard charts have history.
+        // The demo customer is left out so her recommendations stay predictable.
+        $others = $customers->where('email', '!=', 'customer@midad.test')->values();
+        for ($n = 0; $n < 140; $n++) {
+            $main = $categoryIds[mt_rand(0, count($categoryIds) - 1)];
+            $items = $books[$main]->shuffle(mt_rand())->take(mt_rand(1, 3))->map(fn ($b) => [$b, mt_rand(1, 10) > 8 ? 2 : 1])->values()->all();
+            $daysAgo = 31 + (int) floor(334 * (1 - sqrt(mt_rand(0, 1000) / 1000))); // fewer orders the further back, so sales grow over the year
+            $status = $n % 11 === 0 ? 'cancelled' : 'delivered';
+            $this->makeOrder($others[$n % $others->count()], $items, $status, mt_rand(0, 1) ? 'card' : 'cod', now()->subDays($daysAgo)->setTime(mt_rand(8, 22), mt_rand(0, 59)));
+        }
+
         // sales_count reflects every non-cancelled order.
         DB::table('books')->update(['sales_count' => DB::raw('(select coalesce(sum(quantity), 0) from order_items join orders on orders.id = order_items.order_id where order_items.book_id = books.id and orders.status != \'cancelled\')')]);
     }

@@ -1,7 +1,7 @@
 <x-admin-layout :title="__('Reviews')">
     <div class="mb-4 flex flex-wrap gap-2">
         @foreach (['pending' => __('Awaiting approval'), 'approved' => __('Approved'), 'all' => __('All')] as $key => $label)
-            <a href="{{ route('admin.reviews.index', ['status' => $key]) }}" @class(['btn-sm btn', 'bg-ink-800 text-white' => $status === $key, 'border border-stone-200 bg-white text-stone-700' => $status !== $key])>{{ $label }}@if ($key === 'pending') <span class="badge bg-amber-400 text-ink-950">{{ $pendingCount }}</span>@endif</a>
+            <a href="{{ route('admin.reviews.index', ['status' => $key]) }}" @class(['btn-sm btn', 'bg-brand-500 text-white' => $status === $key, 'border border-gray-200 bg-white text-gray-700' => $status !== $key])>{{ $label }}@if ($key === 'pending') <span class="badge bg-amber-400 text-gray-900">{{ $pendingCount }}</span>@endif</a>
         @endforeach
     </div>
     <div class="grid gap-3">
@@ -14,8 +14,8 @@
                         <x-stars :rating="$review->rating" />
                         @unless ($review->is_approved)<span class="badge bg-amber-100 text-amber-800">{{ __('Awaiting approval') }}</span>@endunless
                     </div>
-                    <p class="mt-1 text-xs text-stone-500">{{ $review->user->name }} · {{ $review->created_at->translatedFormat('j M Y') }}</p>
-                    <p class="mt-2 text-stone-700">{{ $review->comment ?: '—' }}</p>
+                    <p class="mt-1 text-xs text-gray-500">{{ $review->user->name }} · {{ $review->created_at->translatedFormat('j M Y') }}</p>
+                    <p class="mt-2 text-gray-700">{{ $review->comment ?: '—' }}</p>
                 </div>
                 @can('reviews.moderate')
                     <div class="flex gap-2">
@@ -27,7 +27,7 @@
                 @endcan
             </article>
         @empty
-            <div class="card p-10 text-center text-stone-500">{{ __('No reviews here.') }}</div>
+            <div class="card p-10 text-center text-gray-500">{{ __('No reviews here.') }}</div>
         @endforelse
     </div>
     <div class="mt-4">{{ $reviews->links() }}</div>

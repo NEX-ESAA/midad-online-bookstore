@@ -13,15 +13,15 @@
     <div class="card overflow-x-auto">
         <table class="table-base">
             <thead><tr><th>{{ __('Book') }}</th><th>{{ __('Category') }}</th><th>{{ __('Price') }}</th><th>{{ __('Stock') }}</th><th>{{ __('Sold') }}</th><th>{{ __('Rating') }}</th><th>{{ __('Status') }}</th><th></th></tr></thead>
-            <tbody class="divide-y divide-stone-100">
+            <tbody class="divide-y divide-gray-100">
                 @forelse ($books as $book)
-                    <tr class="hover:bg-stone-50">
+                    <tr class="hover:bg-gray-50">
                         <td>
                             <div class="flex items-center gap-3">
                                 <img src="{{ $book->coverUrl() }}" alt="" class="h-14 w-10 rounded object-cover shadow-sm">
                                 <div class="min-w-0">
                                     <p class="max-w-xs truncate font-semibold"><bdi>{{ $book->title }}</bdi></p>
-                                    <p class="text-xs text-stone-500"><bdi>{{ $book->author }}</bdi> · <bdi>{{ $book->isbn }}</bdi></p>
+                                    <p class="text-xs text-gray-500"><bdi>{{ $book->author }}</bdi> · <bdi>{{ $book->isbn }}</bdi></p>
                                 </div>
                             </div>
                         </td>
@@ -29,9 +29,9 @@
                         <td class="whitespace-nowrap">{{ money($book->price) }}</td>
                         <td><span @class(['font-semibold', 'text-red-600' => $book->stock === 0, 'text-amber-600' => $book->stock > 0 && $book->isLowStock()])>{{ $book->stock }}</span></td>
                         <td>{{ $book->sales_count }}</td>
-                        <td class="whitespace-nowrap">{{ number_format($book->rating_avg, 1) }} <span class="text-stone-400">({{ $book->rating_count }})</span></td>
+                        <td class="whitespace-nowrap">{{ number_format($book->rating_avg, 1) }} <span class="text-gray-400">({{ $book->rating_count }})</span></td>
                         <td>
-                            @if ($book->is_active)<span class="badge bg-emerald-100 text-emerald-800">{{ __('Visible') }}</span>@else<span class="badge bg-stone-200 text-stone-700">{{ __('Hidden') }}</span>@endif
+                            @if ($book->is_active)<span class="badge bg-emerald-100 text-emerald-800">{{ __('Visible') }}</span>@else<span class="badge bg-gray-200 text-gray-700">{{ __('Hidden') }}</span>@endif
                             @if ($book->is_featured)<span class="badge bg-gold-100 text-gold-700">{{ __('Featured') }}</span>@endif
                         </td>
                         <td class="whitespace-nowrap">
@@ -45,7 +45,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="8" class="py-10 text-center text-stone-500">{{ __('No books found.') }}</td></tr>
+                    <tr><td colspan="8" class="py-10 text-center text-gray-500">{{ __('No books found.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
