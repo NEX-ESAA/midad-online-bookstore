@@ -13,10 +13,10 @@
         @if ($book->relationLoaded('category') && $book->category)
             <a href="{{ route('categories.show', $book->category) }}" class="text-xs font-medium text-gold-600 hover:underline">{{ $book->category->label() }}</a>
         @endif
-        <h3 class="line-clamp-2 font-semibold leading-snug text-ink-900" @if ($book->language === 'en') dir="ltr" style="text-align: start" @endif>
-            <a href="{{ route('books.show', $book) }}" class="hover:text-ink-600">{{ $book->title }}</a>
+        <h3 class="line-clamp-2 font-semibold leading-snug text-ink-900">
+            <a href="{{ route('books.show', $book) }}" class="hover:text-ink-600"><bdi>{{ $book->title }}</bdi></a>
         </h3>
-        <p class="line-clamp-1 text-sm text-stone-500" @if ($book->language === 'en') dir="ltr" style="text-align: start" @endif>{{ $book->author }}</p>
+        <p class="line-clamp-1 text-sm text-stone-500"><bdi>{{ $book->author }}</bdi></p>
         <x-stars :rating="$book->rating_avg" :count="$book->rating_count" />
         <div class="mt-auto flex items-center justify-between gap-2 pt-2">
             <span class="font-bold text-ink-800">{{ money($book->price) }}</span>

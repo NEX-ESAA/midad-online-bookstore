@@ -64,7 +64,7 @@ return [
     |
     */
 
-    'hideDefaultLocaleInURL' => true,
+    'hideDefaultLocaleInURL' => false,
 
     /*
     |--------------------------------------------------------------------------
