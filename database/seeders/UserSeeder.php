@@ -26,7 +26,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // Demo admin: super_admin bypasses every ability check.
-        User::create(['name' => 'مدير مداد', 'email' => 'admin@midad.test', 'phone' => '0930000001', 'password' => 'password'])
+        User::create(['name' => 'أحمد حمود', 'email' => 'admin@midad.test', 'phone' => '0930000001', 'password' => 'password'])
             ->forceFill(['super_admin' => true, 'email_verified_at' => now()])->save();
 
         // Staff accounts that show how roles limit the admin panel.
