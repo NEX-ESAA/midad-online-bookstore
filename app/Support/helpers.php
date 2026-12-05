@@ -1,11 +1,12 @@
 <?php
 
 if (! function_exists('money')) {
-    /** Format an amount in the store currency, e.g. "120.00 ر.س" / "SAR 120.00". */
+    /** Format an amount in the store currency (Syrian pounds, no decimals), e.g. "1,800 ل.س" / "SYP 1,800". */
     function money(float|string|null $amount): string
     {
-        $value = number_format((float) $amount, 2);
+        $code = config('midad.currency');
+        $value = number_format((float) $amount, config('midad.currency_decimals'));
 
-        return app()->getLocale() === 'ar' ? $value.' '.__('SAR') : 'SAR '.$value;
+        return app()->getLocale() === 'ar' ? $value.' '.__($code) : $code.' '.$value;
     }
 }

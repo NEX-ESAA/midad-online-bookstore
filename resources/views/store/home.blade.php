@@ -32,7 +32,7 @@
             <h2 class="section-title">{{ __('Browse by category') }}</h2>
             <a href="{{ route('books.index') }}" class="text-sm font-medium text-ink-600 hover:underline">{{ __('All books') }}</a>
         </div>
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5">
             @foreach ($categories as $category)
                 <a href="{{ route('categories.show', $category) }}" class="card group flex flex-col items-center gap-2 p-4 text-center transition hover:-translate-y-0.5 hover:shadow-md">
                     <span class="grid h-14 w-14 place-items-center rounded-2xl" style="background-color: {{ $category->color }}1a">

@@ -61,5 +61,12 @@
   "name_en": "Business & Economics",
   "description": "ريادة الأعمال والإدارة والاقتصاد والمال.",
   "color": "#37474F"
+ },
+ {
+  "slug": "syrian-literature",
+  "name": "أدب سوري",
+  "name_en": "Syrian Literature",
+  "description": "روايات وقصص وشعر لكتّاب سوريين من الكلاسيكيات إلى الأدب المعاصر.",
+  "color": "#2F6B5A"
  }
 ]

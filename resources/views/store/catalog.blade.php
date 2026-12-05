@@ -62,7 +62,7 @@
                     </div>
                 @endunless
                 <fieldset>
-                    <legend class="label">{{ __('Price') }} ({{ __('SAR') }})</legend>
+                    <legend class="label">{{ __('Price') }} ({{ __(config('midad.currency')) }})</legend>
                     <div class="flex items-center gap-2">
                         <input name="min_price" type="number" min="0" step="1" value="{{ $filters['min_price'] ?? '' }}" placeholder="{{ __('From') }}" class="input" aria-label="{{ __('Minimum price') }}">
                         <span class="text-stone-400">–</span>

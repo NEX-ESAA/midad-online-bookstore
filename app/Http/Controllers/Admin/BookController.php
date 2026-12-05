@@ -99,7 +99,7 @@ class BookController extends Controller
             'language' => ['required', 'in:ar,en'],
             'pages' => ['nullable', 'integer', 'min:1', 'max:20000'],
             'published_year' => ['nullable', 'integer', 'between:1000,'.(date('Y') + 1)],
-            'price' => ['required', 'numeric', 'min:0', 'max:100000'],
+            'price' => ['required', 'numeric', 'min:0', 'max:1000000'],
             'stock' => ['required', 'integer', 'min:0', 'max:100000'],
             'low_stock_threshold' => ['required', 'integer', 'min:0', 'max:1000'],
             'cover_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],

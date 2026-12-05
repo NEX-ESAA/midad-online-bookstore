@@ -21,7 +21,7 @@ class ShoppingFlowTest extends TestCase
 
     private function inStockBook(int $minStock = 5): Book
     {
-        return Book::where('stock', '>=', $minStock)->where('price', '<', 100)->firstOrFail();
+        return Book::where('stock', '>=', $minStock)->where('price', '<', 3000)->firstOrFail();
     }
 
     public function test_cart_add_update_remove_and_stock_cap(): void
@@ -90,12 +90,12 @@ class ShoppingFlowTest extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user)->post(route('cart.store', $this->inStockBook()));
         $this->post(route('checkout.store'), [
-            'recipient' => 'علي', 'phone' => '0555555555', 'city' => 'جدة', 'street' => 'شارع التحلية 1',
+            'recipient' => 'علي', 'phone' => '0944555555', 'city' => 'حلب', 'street' => 'شارع بارون 1',
             'save_address' => 1, 'payment_method' => 'cod',
         ])->assertRedirect();
 
-        $this->assertSame('جدة', Order::latest('id')->first()->ship_city);
-        $this->assertDatabaseHas('addresses', ['user_id' => $user->id, 'city' => 'جدة', 'is_default' => true]);
+        $this->assertSame('حلب', Order::latest('id')->first()->ship_city);
+        $this->assertDatabaseHas('addresses', ['user_id' => $user->id, 'city' => 'حلب', 'is_default' => true]);
     }
 
     public function test_checkout_fails_cleanly_when_stock_ran_out(): void
@@ -197,7 +197,7 @@ class ShoppingFlowTest extends TestCase
     public function test_addresses_crud_and_ownership(): void
     {
         $user = $this->customer();
-        $this->actingAs($user)->post(route('addresses.store'), ['recipient' => 'سارة', 'phone' => '0500', 'city' => 'الرياض', 'street' => 'شارع 1', 'is_default' => 1])
+        $this->actingAs($user)->post(route('addresses.store'), ['recipient' => 'سارة', 'phone' => '0933000000', 'city' => 'دمشق', 'street' => 'شارع 1', 'is_default' => 1])
             ->assertRedirect(route('addresses.index'));
         $address = $user->addresses()->where('street', 'شارع 1')->first();
         $this->assertTrue($address->is_default);

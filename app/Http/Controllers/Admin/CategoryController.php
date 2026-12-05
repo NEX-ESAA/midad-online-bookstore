@@ -13,7 +13,7 @@ use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
-    public const ICONS = ['novel', 'world', 'computer', 'medicine', 'engineering', 'science', 'growth', 'history', 'business', 'default'];
+    public const ICONS = ['novel', 'world', 'computer', 'medicine', 'engineering', 'science', 'growth', 'history', 'business', 'jasmine', 'default'];
 
     public function index(): View
     {

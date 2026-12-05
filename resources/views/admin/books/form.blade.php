@@ -11,7 +11,7 @@
                     ['isbn', __('ISBN'), 'text', true, ''],
                     ['published_year', __('Publication year'), 'number', false, ''],
                     ['pages', __('Pages'), 'number', false, ''],
-                    ['price', __('Price').' ('.__('SAR').')', 'number', true, ''],
+                    ['price', __('Price').' ('.__(config('midad.currency')).')', 'number', true, ''],
                     ['stock', __('Stock'), 'number', true, ''],
                     ['low_stock_threshold', __('Low stock alert at'), 'number', true, ''],
                 ];
@@ -19,7 +19,7 @@
             @foreach ($fields as [$name, $label, $type, $required, $span])
                 <div class="{{ $span }}">
                     <label for="{{ $name }}" class="label">{{ $label }}@if ($required) <span class="text-red-500">*</span>@endif</label>
-                    <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ old($name, $book->$name) }}" class="input" @required($required) @if ($name === 'price') step="0.01" min="0" @elseif ($type === 'number') min="0" @endif @if ($name === 'isbn') dir="ltr" @endif>
+                    <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ old($name, $book->$name) }}" class="input" @required($required) @if ($name === 'price') step="50" min="0" @elseif ($type === 'number') min="0" @endif @if ($name === 'isbn') dir="ltr" @endif>
                     <x-input-error :messages="$errors->get($name)" class="mt-1" />
                 </div>
             @endforeach

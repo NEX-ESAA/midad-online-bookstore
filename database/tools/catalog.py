@@ -1,4 +1,5 @@
-# Midad seed catalogue: (category_slug, title, author, year, language, open_library_query or None, price_sar, description)
+# Midad seed catalogue: (category_slug, title, author, year, language, open_library_query or None, base_price, description)
+# base_price is the original SAR-based price; make_catalog.py converts it to Syrian pounds.
 # Descriptions are original short blurbs written for this project.
 CATEGORIES = [
     # slug, name_ar, name_en, description_ar, color
@@ -11,6 +12,7 @@ CATEGORIES = [
     ("self-development", "تطوير الذات", "Self-Development", "كتب العادات والإنتاجية والتفكير.", "#C27C0E"),
     ("history", "التاريخ والحضارة", "History & Civilization", "تاريخ العرب والحضارة الإسلامية والعالم.", "#6D4C41"),
     ("business", "الاقتصاد والأعمال", "Business & Economics", "ريادة الأعمال والإدارة والاقتصاد والمال.", "#37474F"),
+    ("syrian-literature", "أدب سوري", "Syrian Literature", "روايات وقصص وشعر لكتّاب سوريين من الكلاسيكيات إلى الأدب المعاصر.", "#2F6B5A"),
 ]
 
 BOOKS = [
@@ -89,4 +91,17 @@ BOOKS = [
     ("business", "Principles of Economics", "N. Gregory Mankiw", 2011, "en", "Principles of Economics Mankiw", 340, "مبادئ الاقتصاد الجزئي والكلي بأسلوب واضح وأمثلة واقعية."),
     ("business", "Good to Great", "Jim Collins", 2001, "en", "Good to Great Jim Collins", 98, "ما الذي يجعل بعض الشركات تقفز من الجيد إلى العظيم؟ دراسة مبنية على البيانات."),
     ("business", "من الذي حرك قطعة الجبن الخاصة بي؟", "سبنسر جونسون", 1998, "ar", None, 30, "قصة رمزية قصيرة عن التعامل مع التغيير في العمل والحياة."),
+    # Syrian literature (appended last so the Open Library indices above stay stable)
+    ("syrian-literature", "الشراع والعاصفة", "حنا مينه", 1966, "ar", None, 45, "رواية البحر وصيّادي اللاذقية في سنوات الحرب العالمية الثانية، يقودها البحّار الطروسي في مواجهة العاصفة والناس."),
+    ("syrian-literature", "المصابيح الزرق", "حنا مينه", 1954, "ar", None, 38, "أولى روايات حنا مينه، ترسم حياة الفقراء في أحياء اللاذقية خلال الحرب العالمية الثانية."),
+    ("syrian-literature", "دمشق الحرائق", "زكريا تامر", 1973, "ar", None, 32, "قصص قصيرة مكثفة ولاذعة عن الإنسان والقهر والمدينة، بأسلوب زكريا تامر الساخر."),
+    ("syrian-literature", "النمور في اليوم العاشر", "زكريا تامر", 1978, "ar", None, 30, "قصص رمزية قصيرة، أشهرها قصة النمر الذي يُروَّض يوماً بعد يوم حتى يفقد طبيعته."),
+    ("syrian-literature", "بيروت 75", "غادة السمان", 1975, "ar", None, 34, "رواية قصيرة تتبع شخصيات جاءت إلى بيروت تطارد أحلامها، وتستشرف انفجار المدينة."),
+    ("syrian-literature", "الرسم بالكلمات", "نزار قباني", 1966, "ar", None, 36, "من أشهر دواوين نزار قباني في الحب والمرأة، بلغة شعرية قريبة من القارئ."),
+    ("syrian-literature", "مديح الكراهية", "خالد خليفة", 2006, "ar", None, 48, "رواية عن حلب في ثمانينيات القرن العشرين، ترويها فتاة تكبر في بيت عائلة تحاصرها الكراهية والخوف."),
+    ("syrian-literature", "لا سكاكين في مطابخ هذه المدينة", "خالد خليفة", 2013, "ar", None, 50, "سيرة عائلة حلبية تتفكك على مدى عقود، في رواية عن المدينة والخسارة."),
+    ("syrian-literature", "حزن في ضوء القمر", "محمد الماغوط", 1959, "ar", None, 28, "الديوان الأول لمحمد الماغوط، قصيدة نثر حزينة وغاضبة عن المدينة والفقر والحرية."),
+    ("syrian-literature", "وليمة لأعشاب البحر", "حيدر حيدر", 1983, "ar", None, 46, "رواية عن مناضلين منفيين في الجزائر، يواجهون خيبات الحلم الثوري وذاكرة القمع."),
+    ("syrian-literature", "باسمة بين الدموع", "عبد السلام العجيلي", 1959, "ar", None, 33, "رواية للطبيب والأديب السوري ابن الرقة، من أعماله الروائية الأولى."),
+    ("syrian-literature", "دمشق يا بسمة الحزن", "ألفة الإدلبي", 1980, "ar", None, 40, "رواية عن دمشق في زمن الانتداب الفرنسي، من خلال حياة امرأة دمشقية تبحث عن حريتها."),
 ]

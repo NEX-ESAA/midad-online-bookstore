@@ -19,12 +19,10 @@
             --rp-warn: #b54708;
             --rp-radius: 12px;
             --rp-shadow: 0 1px 2px rgba(26, 35, 50, 0.06), 0 8px 24px rgba(26, 35, 50, 0.04);
-            --rp-font: "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif;
+            --rp-font: "Cairo", "Segoe UI", Arial, sans-serif;
         }
 
-        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; src: url("{{ asset('fonts/IBMPlexSansArabic-Regular.ttf') }}") format("truetype"); }
-        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 600; src: url("{{ asset('fonts/IBMPlexSansArabic-SemiBold.ttf') }}") format("truetype"); }
-        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; src: url("{{ asset('fonts/IBMPlexSansArabic-Bold.ttf') }}") format("truetype"); }
+        @font-face { font-family: "Cairo"; font-weight: 200 1000; src: url("{{ asset('fonts/Cairo.ttf') }}") format("truetype"); }
         * { box-sizing: border-box; }
         body {
             margin: 0;

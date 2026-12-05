@@ -20,8 +20,20 @@ from catalog import BOOKS, CATEGORIES  # noqa: E402
 assert features.check("raqm"), "Pillow needs libraqm for Arabic shaping"
 COVERS = ROOT / "public" / "images" / "covers"
 COVERS.mkdir(parents=True, exist_ok=True)
-FONT_BOLD = str(ROOT / "public/fonts/IBMPlexSansArabic-Bold.ttf")
-FONT_REG = str(ROOT / "public/fonts/IBMPlexSansArabic-Regular.ttf")
+FONT = str(ROOT / "public/fonts/Cairo.ttf")  # variable font: pick the weight by name
+# Prices: the catalogue keeps its original base prices; shown in new Syrian pounds (2026 redenomination).
+# shortcut: one fixed rate (about 125 SYP per USD in mid-2026), rounded to 50; update RATE if prices drift.
+RATE = 33
+
+
+def font(size, weight="Regular"):
+    f = ImageFont.truetype(FONT, size, layout_engine=ImageFont.Layout.RAQM)
+    f.set_variation_by_name(weight)
+    return f
+
+
+def syp(base_price):
+    return max(50, round(base_price * RATE / 50) * 50)
 OL = json.loads((TOOLS / "ol.json").read_text())
 COLORS = {c[0]: c[4] for c in CATEGORIES}
 
@@ -93,7 +105,7 @@ def make_cover(path, title, author, color, rtl, seed):
     # title
     size = 64
     while True:
-        f_title = ImageFont.truetype(FONT_BOLD, size, layout_engine=ImageFont.Layout.RAQM)
+        f_title = font(size, "Bold")
         lines = wrap(d, title, f_title, W - 160, direction)
         if len(lines) <= 3 or size <= 38:
             break
@@ -103,9 +115,9 @@ def make_cover(path, title, author, color, rtl, seed):
         d.text((W // 2, y), line, font=f_title, fill=cream, anchor="mt", direction=direction, language=lang)
         y += int(size * 1.35)
     d.line([(W // 2 - 60, y + 14), (W // 2 + 60, y + 14)], fill=gold, width=3)
-    f_author = ImageFont.truetype(FONT_REG, 34, layout_engine=ImageFont.Layout.RAQM)
+    f_author = font(34)
     d.text((W // 2, y + 44), author, font=f_author, fill=(242, 217, 138), anchor="mt", direction=direction, language=lang)
-    f_brand = ImageFont.truetype(FONT_REG, 24, layout_engine=ImageFont.Layout.RAQM)
+    f_brand = font(24)
     d.text((W // 2, H - 92), "مداد", font=f_brand, fill=(*gold,), anchor="mt", direction="rtl", language="ar")
     img.save(path, "JPEG", quality=86, optimize=True)
 
@@ -134,7 +146,7 @@ def main():
         stock = [0, 2, 3][i % 3] if i % 11 == 4 else 8 + h % 40
         out.append({
             "category": cat, "title": title, "author": author, "published_year": year, "language": lang,
-            "price": price, "description": desc, "isbn": isbn, "publisher": publisher,
+            "price": syp(price), "description": desc, "isbn": isbn, "publisher": publisher,
             "pages": pages or 160 + h % 480, "stock": stock, "cover": f"images/covers/{isbn}.jpg",
             "cover_source": source, "is_featured": i % 7 == 0,
         })

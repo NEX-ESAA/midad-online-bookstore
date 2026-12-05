@@ -14,7 +14,7 @@ class CatalogSeeder extends Seeder
     private const ICONS = [
         'arabic-novels' => 'novel', 'world-novels' => 'world', 'computer-science' => 'computer',
         'medicine' => 'medicine', 'engineering' => 'engineering', 'science' => 'science',
-        'self-development' => 'growth', 'history' => 'history', 'business' => 'business',
+        'self-development' => 'growth', 'history' => 'history', 'business' => 'business', 'syrian-literature' => 'jasmine',
     ];
 
     private const DESCRIPTIONS_EN = [
@@ -24,6 +24,7 @@ class CatalogSeeder extends Seeder
         'medicine' => 'Anatomy, physiology, pathology and pharmacology references.',
         'engineering' => 'Mechanical, electrical and civil engineering textbooks.',
         'science' => 'Physics, chemistry, biology and mathematics.',
+        'syrian-literature' => 'Novels, stories and poetry by Syrian writers, from the classics to contemporary works.',
         'self-development' => 'Habits, productivity and better thinking.',
         'history' => 'Arab history, Islamic civilization and world history.',
         'business' => 'Entrepreneurship, management, economics and money.',

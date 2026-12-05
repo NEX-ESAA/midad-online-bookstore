@@ -30,6 +30,12 @@ Build log so work can resume after an interruption. Steps follow the approved pl
   - An HTTP crawl of 400 store pages in Arabic and English plus every image and script they load: no errors.
   - Firefox headless screenshots of the store and admin pages, checked by eye (RTL, fonts, covers).
 - Feature tests boot the app on a `/ar` request (`tests/TestCase.php`), because Multira reads the locale from the URL while it registers routes.
-- `composer run setup` was tested in a fresh clone: it installs, creates the SQLite file, seeds 66 books / 51 orders / 79 reviews / 15 users, links storage and builds assets. Running it again resets the database to the demo data.
-- Books without an Open Library cover (33 of 66) have a generated cover and a demo ISBN under the 978-614 prefix with a valid check digit; they are sample values.
+- `composer run setup` was tested in a fresh clone: it installs, creates the SQLite file, seeds 78 books / 51 orders / 79 reviews / 15 users, links storage and builds assets. Running it again resets the database to the demo data.
+- Books without an Open Library cover (45 of 78) have a generated cover and a demo ISBN under the 978-614 prefix with a valid check digit; they are sample values.
 - The Arabic README and the committee guide (`docs/دليل-المشروع.md`) were written last. The guide explains the structure, tables and every feature, and ends with a 5-minute demo script.
+
+## Change for Syria (2026-12-05, requested by the user)
+- Font changed from IBM Plex Sans Arabic to Cairo (OFL, one variable file `public/fonts/Cairo.ttf`). The user did not pick a font, so the recommended option was used.
+- Currency: new Syrian pound (ل.س / SYP, after the 1 Jan 2026 redenomination, 100 old = 1 new), no decimals. Book prices are converted in `database/tools/make_catalog.py` with one fixed rate (33 SYP per former SAR price, about 125 SYP per USD in mid-2026), rounded to 50. Shipping 500, free from 6,000.
+- New category «أدب سوري» (syrian-literature, jasmine icon) with 12 Syrian books, appended at the end of the catalogue so Open Library indices stay stable. Generated covers redrawn with Cairo.
+- Demo customers, cities, districts and phone numbers are now Syrian (09xxxxxxxx). Logins (emails) are unchanged. "مدى" (a Saudi card network) removed from the card label.
