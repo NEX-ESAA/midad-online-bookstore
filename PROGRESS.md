@@ -21,7 +21,7 @@ Build log so work can resume after an interruption. Steps follow the approved pl
 - [x] 5. Admin panel and roles
 - [x] 6. Images and seed data
 - [x] 7. Testing every flow
-- [ ] 8. Arabic README and committee guide
+- [x] 8. Arabic README and committee guide
 
 ## Notes
 - Multira `hideDefaultLocaleInURL = true` redirects `/en` back to `/` forever (the package compares against `app.locale`, which it has just changed). Using the package default instead: every page has a prefix, `/ar/...` or `/en/...`, and `/` redirects to `/ar` — same as balqis.
@@ -32,3 +32,4 @@ Build log so work can resume after an interruption. Steps follow the approved pl
 - Feature tests boot the app on a `/ar` request (`tests/TestCase.php`), because Multira reads the locale from the URL while it registers routes.
 - `composer run setup` was tested in a fresh clone: it installs, creates the SQLite file, seeds 66 books / 51 orders / 79 reviews / 15 users, links storage and builds assets. Running it again resets the database to the demo data.
 - Books without an Open Library cover (33 of 66) have a generated cover and a demo ISBN under the 978-614 prefix with a valid check digit; they are sample values.
+- The Arabic README and the committee guide (`docs/دليل-المشروع.md`) were written last. The guide explains the structure, tables and every feature, and ends with a 5-minute demo script.

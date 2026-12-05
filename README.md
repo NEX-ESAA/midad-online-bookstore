@@ -1,59 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# مِداد — متجر كتب إلكتروني
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+مِداد متجر إلكتروني للروايات والكتب العلمية والأكاديمية، موجّه للقرّاء والطلاب والباحثين العرب.
+الواجهة عربية من اليمين إلى اليسار، ومعها نسخة إنجليزية. المشروع مشروع تخرّج مبني بـ Laravel 12.
 
-## About Laravel
+## المتطلبات
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| الأداة | الإصدار |
+|---|---|
+| PHP | 8.2 أو أحدث، مع الإضافات `pdo_sqlite` و`intl` و`gd` و`fileinfo` |
+| Composer | 2 |
+| Node.js و npm | Node 20 أو أحدث |
+| قاعدة البيانات | SQLite (ملف واحد، لا يحتاج خادماً) |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+> على جهاز التطوير ثُبّت PHP وComposer داخل مجلد المستخدم في `~/.local/bin` دون صلاحيات المدير.
+> إن لم يُعثر على الأمر `php`، أضِف المجلد إلى المسار: `export PATH="$HOME/.local/bin:$PATH"`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## التثبيت والتشغيل
 
-## Learning Laravel
+```bash
+composer run setup   # يثبّت الحزم، وينشئ قاعدة البيانات ويملؤها بالبيانات التجريبية، ويبني الواجهة
+composer run dev     # يشغّل الموقع
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+ثم افتح: **http://127.0.0.1:8000** (يُحوَّل تلقائياً إلى `/ar`، والنسخة الإنجليزية على `/en`).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+أوامر مفيدة:
 
-## Laravel Sponsors
+```bash
+php artisan migrate:fresh --seed   # إعادة البيانات التجريبية إلى حالتها الأولى
+php artisan test                   # تشغيل الاختبارات (59 اختباراً)
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+> تنبيه: تشغيل `composer run setup` مرة ثانية يمسح قاعدة البيانات ويعيد البيانات التجريبية.
 
-### Premium Partners
+## حسابات التجربة
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+كلمة المرور لجميع الحسابات: **`password`**
 
-## Contributing
+| الحساب | البريد | ماذا يرى |
+|---|---|---|
+| المدير العام | `admin@midad.test` | لوحة التحكم كاملة، والأدوار والصلاحيات |
+| عميلة تجريبية | `customer@midad.test` | طلبات بكل الحالات، وقائمة رغبات، وتوصيات |
+| موظف المخزون | `inventory@midad.test` | الكتب والمخزون فقط |
+| خدمة العملاء | `support@midad.test` | الطلبات والعملاء والمراجعات فقط |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+يوجد أيضاً 11 عميلاً آخر بنطاق `@example.com` (مثل `mohammed@example.com`).
 
-## Code of Conduct
+## الدفع التجريبي بالبطاقة
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+الدفع بالبطاقة يعمل في وضع تجريبي ولا يحتاج مفاتيح حقيقية، ولا يُرسل أي بيانات خارج الجهاز.
 
-## Security Vulnerabilities
+| رقم البطاقة | النتيجة |
+|---|---|
+| `4242 4242 4242 4242` | دفع ناجح |
+| `4000 0000 0000 0002` | رفض البطاقة |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+أي تاريخ انتهاء مستقبلي (مثل `12/30`) وأي رمز تحقق من 3 أرقام.
 
-## License
+## أهم المزايا
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **للعميل:** تسجيل ودخول وملف شخصي وعناوين، وتصنيفات مع تصفية بالسعر والتقييم والسنة واللغة، وترتيب.
+  وفيه بحث عربي ذكي لا يفرّق بين أ/إ/آ/ا ولا ة/ه ولا ى/ي، وصفحة كتاب بمراجعات، وقائمة رغبات، وسلة.
+  والدفع عند الاستلام أو بالبطاقة، مع تتبّع حالة الطلب، وتوصيات «مقترحة لك» و«اشتراها أيضاً».
+- **للإدارة:** لوحة إحصائيات، وإدارة الكتب والتصنيفات مع رفع الأغلفة، ومخزون مع تنبيهات الانخفاض.
+  وفيها مسار حالات الطلب (قيد التجهيز ← تم الشحن ← تم التوصيل، أو ملغي)، وإدارة العملاء، واعتماد المراجعات، والأدوار والصلاحيات.
+
+شرح البنية والجداول وطريقة عمل كل ميزة في: **[docs/دليل-المشروع.md](docs/دليل-المشروع.md)**.
+
+## التقنيات
+
+Laravel 12، وBreeze (Blade)، وTailwind CSS، وAlpine.js، وVite، وSQLite.
+الترجمة بحزمة `melbedran/multira`، والأدوار والصلاحيات بحزمة `melbedran/role-permession`.
+وهي التقنيات نفسها في المشروع المرجعي.
+
+## مصادر الصور والخطوط
+
+- **أغلفة الكتب:** 33 غلافاً حقيقياً من [Open Library Covers](https://openlibrary.org/dev/docs/api/covers)، محفوظة داخل المشروع في `public/images/covers`.
+  الكتب الأخرى لها أغلفة مولّدة تعرض العنوان والمؤلف.
+  أرقام ISBN لهذه الكتب (التي تبدأ بـ 978614) أرقام تجريبية صحيحة الصيغة، وليست أرقام طبعات حقيقية.
+- **الشعار والبانرات وأيقونات التصنيفات:** مرسومة خصيصاً للمشروع (SVG) في `public/images`.
+- **الخط:** IBM Plex Sans Arabic، بترخيص SIL Open Font License (`public/fonts/OFL.txt`)، محفوظ محلياً.
+
+كل الصور والخطوط داخل المشروع، فيعمل الموقع دون اتصال بالإنترنت أثناء العرض.

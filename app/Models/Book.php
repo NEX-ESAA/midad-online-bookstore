@@ -76,7 +76,7 @@ class Book extends Model
     {
         $words = array_filter(explode(' ', ArabicText::normalize($term)));
         foreach ($words as $word) {
-            $query->where('search_text', 'like', '%'.str_replace(['%', '_'], ['\%', '\_'], $word).'%');
+            $query->whereRaw("search_text LIKE ? ESCAPE '\\'", ['%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $word).'%']);
         }
 
         return $query;
