@@ -17,6 +17,9 @@ class User extends Authenticatable
 
     protected $fillable = ['name', 'email', 'phone', 'password'];
 
+    /** Match the column defaults so a freshly created user is active before it is reloaded. */
+    protected $attributes = ['is_active' => true, 'super_admin' => false];
+
     protected $hidden = ['password', 'remember_token'];
 
     protected function casts(): array

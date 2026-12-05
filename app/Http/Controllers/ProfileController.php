@@ -48,13 +48,20 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        // Orders are kept for the store's records, so an account with orders is deactivated instead.
+        if ($user->orders()->exists()) {
+            $user->forceFill(['is_active' => false])->save();
+        }
+
         Auth::logout();
 
-        $user->delete();
+        if (! $user->orders()->exists()) {
+            $user->delete();
+        }
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return Redirect::to('/');
+        return Redirect::route('home');
     }
 }
