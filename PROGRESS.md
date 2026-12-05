@@ -15,12 +15,20 @@ Build log so work can resume after an interruption. Steps follow the approved pl
 
 ## Steps
 - [x] 1. Base install, RTL layout, database schema, models, controllers skeleton
-- [ ] 2. Catalog, search and book page
-- [ ] 3. Wishlist, cart and checkout (cash + demo card)
-- [ ] 4. Orders and recommendations
-- [ ] 5. Admin panel and roles
-- [ ] 6. Images and seed data
-- [ ] 7. Testing every flow
+- [x] 2. Catalog, search and book page
+- [x] 3. Wishlist, cart and checkout (cash + demo card)
+- [x] 4. Orders and recommendations
+- [x] 5. Admin panel and roles
+- [x] 6. Images and seed data
+- [x] 7. Testing every flow
 - [ ] 8. Arabic README and committee guide
 
 ## Notes
+- Multira `hideDefaultLocaleInURL = true` redirects `/en` back to `/` forever (the package compares against `app.locale`, which it has just changed). Using the package default instead: every page has a prefix, `/ar/...` or `/en/...`, and `/` redirects to `/ar` — same as balqis.
+- Browser testing: the Playwright MCP needs Google Chrome in `/opt/google/chrome`, and Chromium cannot start its sandbox on this machine (AppArmor user-namespace restriction). Running it without the sandbox was not allowed, so testing used, as the user allowed:
+  - 59 Laravel feature tests (`php artisan test`) covering every flow: search normalization, filters, cart, checkout (cash and card, declined card, stock running out), order cancellation and stock return, the admin status flow, reviews and moderation, wishlist, addresses, recommendations, permissions per role, deactivated accounts, both languages.
+  - An HTTP crawl of 400 store pages in Arabic and English plus every image and script they load: no errors.
+  - Firefox headless screenshots of the store and admin pages, checked by eye (RTL, fonts, covers).
+- Feature tests boot the app on a `/ar` request (`tests/TestCase.php`), because Multira reads the locale from the URL while it registers routes.
+- `composer run setup` was tested in a fresh clone: it installs, creates the SQLite file, seeds 66 books / 51 orders / 79 reviews / 15 users, links storage and builds assets. Running it again resets the database to the demo data.
+- Books without an Open Library cover (33 of 66) have a generated cover and a demo ISBN under the 978-614 prefix with a valid check digit; they are sample values.
