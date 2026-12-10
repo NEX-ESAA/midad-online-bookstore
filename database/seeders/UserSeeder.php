@@ -9,7 +9,7 @@ use Melbedran\RolePermession\Models\Role;
 class UserSeeder extends Seeder
 {
     public const CUSTOMERS = [
-        ['سارة القباني', 'customer@midad.test', 'دمشق', 'المزة', 'شارع الجلاء، بناء 12'],
+        ['سارة القباني', 'customer@antika.test', 'دمشق', 'المزة', 'شارع الجلاء، بناء 12'],
         ['محمد الكيالي', 'mohammed@example.com', 'حلب', 'الجميلية', 'شارع فيصل، بناء 4'],
         ['ليلى العظم', 'layla@example.com', 'اللاذقية', 'الزراعة', 'شارع الثامن من آذار 18'],
         ['عبدالله الحفّار', 'abdullah@example.com', 'دمشق', 'أبو رمانة', 'شارع المهدي بن بركة 7'],
@@ -26,13 +26,13 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // Demo admin: super_admin bypasses every ability check.
-        User::create(['name' => 'أحمد حمود', 'email' => 'admin@midad.test', 'phone' => '0930000001', 'password' => 'password'])
+        User::create(['name' => 'أحمد حمود', 'email' => 'admin@antika.test', 'phone' => '0930000001', 'password' => 'password'])
             ->forceFill(['super_admin' => true, 'email_verified_at' => now()])->save();
 
         // Staff accounts that show how roles limit the admin panel.
-        $inventory = User::create(['name' => 'هشام - المخزون', 'email' => 'inventory@midad.test', 'phone' => '0930000002', 'password' => 'password']);
+        $inventory = User::create(['name' => 'هشام - المخزون', 'email' => 'inventory@antika.test', 'phone' => '0930000002', 'password' => 'password']);
         $inventory->roles()->attach(Role::where('name', 'موظف المخزون')->value('id'));
-        $support = User::create(['name' => 'دانة - خدمة العملاء', 'email' => 'support@midad.test', 'phone' => '0930000003', 'password' => 'password']);
+        $support = User::create(['name' => 'دانة - خدمة العملاء', 'email' => 'support@antika.test', 'phone' => '0930000003', 'password' => 'password']);
         $support->roles()->attach(Role::where('name', 'خدمة العملاء')->value('id'));
 
         foreach (self::CUSTOMERS as $i => [$name, $email, $city, $district, $street]) {
@@ -44,7 +44,7 @@ class UserSeeder extends Seeder
             ]);
         }
 
-        User::where('email', 'customer@midad.test')->first()->addresses()->create([
+        User::where('email', 'customer@antika.test')->first()->addresses()->create([
             'label' => 'الجامعة', 'recipient' => 'سارة القباني', 'phone' => '0931234567',
             'city' => 'دمشق', 'district' => 'المزة', 'street' => 'المدينة الجامعية، الوحدة 3',
         ]);

@@ -57,7 +57,7 @@
 
     @include('store.partials.book-row', ['title' => __('New releases'), 'books' => $newest, 'link' => route('books.index', ['sort' => 'newest'])])
 
-    {{-- Why Midad --}}
+    {{-- Why Antika --}}
     <section class="mt-12 grid gap-4 sm:grid-cols-3">
         @foreach ([
             ['M5 13l4 4L19 7', __('Checked editions'), __('Every title is checked by ISBN, author and edition.')],

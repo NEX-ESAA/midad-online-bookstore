@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ isset($title) ? $title.' | ' : '' }}{{ __('Midad') }} — {{ __('Online bookstore') }}</title>
-    <meta name="description" content="{{ __('Midad: Arabic novels and academic books for readers, students and researchers.') }}">
+    <title>{{ isset($title) ? $title.' | ' : '' }}{{ __('Antika') }} — {{ __('Online bookstore') }}</title>
+    <meta name="description" content="{{ __('Antika: Arabic novels and academic books for readers, students and researchers.') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/brand/mark.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -122,7 +122,7 @@
     <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-4">
         <div class="md:col-span-2">
             <x-logo light />
-            <p class="mt-4 max-w-md text-sm leading-7 text-ink-200">{{ __('Midad is an online bookstore for Arab readers, students and researchers: classic and modern novels, and academic references in medicine, engineering, computing and more.') }}</p>
+            <p class="mt-4 max-w-md text-sm leading-7 text-ink-200">{{ __('Antika is an online bookstore for Arab readers, students and researchers: classic and modern novels, and academic references in medicine, engineering, computing and more.') }}</p>
         </div>
         <div>
             <h2 class="mb-3 font-semibold text-white">{{ __('Categories') }}</h2>
@@ -141,7 +141,7 @@
             </ul>
         </div>
     </div>
-    <div class="border-t border-white/10 py-4 text-center text-xs text-ink-300">© {{ date('Y') }} {{ __('Midad') }} — {{ __('Graduation project') }}</div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-ink-300">© {{ date('Y') }} {{ __('Antika') }} — {{ __('Graduation project') }}</div>
 </footer>
 </body>
 </html>

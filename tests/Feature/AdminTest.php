@@ -18,7 +18,7 @@ class AdminTest extends TestCase
 
     private function admin(): User
     {
-        return User::where('email', 'admin@midad.test')->first();
+        return User::where('email', 'admin@antika.test')->first();
     }
 
     public function test_every_admin_page_renders_for_the_super_admin(): void
@@ -42,7 +42,7 @@ class AdminTest extends TestCase
 
     public function test_customers_cannot_open_the_admin_panel(): void
     {
-        $this->actingAs(User::where('email', 'customer@midad.test')->first());
+        $this->actingAs(User::where('email', 'customer@antika.test')->first());
         $this->get(route('admin.dashboard'))->assertForbidden();
         $this->get(route('role-permession.roles.index'))->assertForbidden();
         $this->get(route('dashboard'))->assertRedirect(route('orders.index'));
@@ -55,13 +55,13 @@ class AdminTest extends TestCase
 
     public function test_roles_limit_what_staff_can_do(): void
     {
-        $this->actingAs(User::where('email', 'inventory@midad.test')->first());
+        $this->actingAs(User::where('email', 'inventory@antika.test')->first());
         $this->get(route('admin.inventory.index'))->assertOk();
         $this->get(route('admin.books.index'))->assertOk();
         $this->get(route('admin.orders.index'))->assertForbidden();
         $this->get(route('admin.customers.index'))->assertForbidden();
 
-        $this->actingAs(User::where('email', 'support@midad.test')->first());
+        $this->actingAs(User::where('email', 'support@antika.test')->first());
         $this->get(route('admin.orders.index'))->assertOk();
         $this->get(route('admin.reviews.index'))->assertOk();
         $this->get(route('admin.inventory.index'))->assertForbidden();
@@ -158,7 +158,7 @@ class AdminTest extends TestCase
     public function test_customer_deactivation(): void
     {
         $this->actingAs($this->admin());
-        $customer = User::where('email', 'customer@midad.test')->first();
+        $customer = User::where('email', 'customer@antika.test')->first();
         $this->patch(route('admin.customers.toggle', $customer));
         $this->assertFalse($customer->fresh()->is_active);
         $this->patch(route('admin.customers.toggle', $this->admin()))->assertSessionHas('error');

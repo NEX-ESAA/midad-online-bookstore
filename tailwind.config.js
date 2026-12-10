@@ -15,7 +15,7 @@ export default {
                 sans: ['Cairo', ...defaultTheme.fontFamily.sans],
             },
             colors: {
-                // "Midad" means ink: a deep ink blue with a warm paper background and a gold accent.
+                // A deep ink blue with a warm paper background and a gold accent.
                 ink: {
                     50: '#eef3f9', 100: '#d6e2f0', 200: '#adc4e0', 300: '#7f9fca', 400: '#557bb1',
                     500: '#3a5f96', 600: '#2c4b7a', 700: '#233c62', 800: '#1b2f4d', 900: '#13223a', 950: '#0b1526',

@@ -22,7 +22,7 @@ class ReviewSeeder extends Seeder
     public function run(): void
     {
         mt_srand(7);
-        $demo = User::where('email', 'customer@midad.test')->value('id');
+        $demo = User::where('email', 'customer@antika.test')->value('id');
 
         $items = DB::table('order_items')->join('orders', 'orders.id', '=', 'order_items.order_id')
             ->where('orders.status', 'delivered')

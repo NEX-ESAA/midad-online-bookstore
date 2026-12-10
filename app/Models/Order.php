@@ -57,7 +57,7 @@ class Order extends Model
     public static function newNumber(): string
     {
         do {
-            $number = 'MD-'.now()->format('ymd').'-'.random_int(1000, 9999);
+            $number = 'AN-'.now()->format('ymd').'-'.random_int(1000, 9999);
         } while (static::where('number', $number)->exists());
 
         return $number;

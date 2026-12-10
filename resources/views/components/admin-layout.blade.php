@@ -24,7 +24,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ? $title.' | ' : '' }}{{ __('Midad admin') }}</title>
+    <title>{{ $title ? $title.' | ' : '' }}{{ __('Antika admin') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/brand/mark.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/admin.js'])
 </head>
@@ -39,7 +39,7 @@
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
                 <img src="{{ asset('images/brand/mark.svg') }}" alt="" class="h-10 w-10">
                 <span :class="collapsed ? 'lg:hidden' : ''" class="leading-tight">
-                    <span class="block text-xl font-bold text-gray-900">{{ __('Midad') }}</span>
+                    <span class="block text-xl font-bold text-gray-900">{{ __('Antika') }}</span>
                     <span class="block text-theme-xs text-gray-500">{{ __('Admin panel') }}</span>
                 </span>
             </a>
@@ -66,7 +66,7 @@
             @endforeach
         </nav>
         <div :class="collapsed ? 'lg:hidden' : ''" class="mb-6 rounded-2xl bg-gray-50 p-4 text-center">
-            <p class="text-theme-sm font-semibold text-gray-900">{{ __('Midad store') }}</p>
+            <p class="text-theme-sm font-semibold text-gray-900">{{ __('Antika store') }}</p>
             <p class="mt-1 text-theme-xs text-gray-500">{{ __('See the store the way customers see it.') }}</p>
             <a href="{{ route('home') }}" target="_blank" class="btn-primary btn-sm mt-3 w-full">{{ __('View store') }}</a>
         </div>

@@ -16,7 +16,7 @@ class ShoppingFlowTest extends TestCase
 
     private function customer(): User
     {
-        return User::where('email', 'customer@midad.test')->first();
+        return User::where('email', 'customer@antika.test')->first();
     }
 
     private function inStockBook(int $minStock = 5): Book

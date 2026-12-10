@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', __('Roles')) — {{ __('Midad') }}</title>
+    <title>@yield('title', __('Roles')) — {{ __('Antika') }}</title>
     <style>
         :root {
             --rp-bg: #f3f5f7;
@@ -155,7 +155,7 @@
         <header class="rp-top">
             <div class="rp-brand">
                 <strong>{{ __('Roles & permissions') }}</strong>
-                <span>{{ __('Midad admin panel') }}</span>
+                <span>{{ __('Antika admin panel') }}</span>
             </div>
             <nav class="rp-nav">
                 <a href="{{ route(config('role-permession.ui.route_name_prefix', 'role-permession.').'roles.index') }}"

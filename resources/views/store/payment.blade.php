@@ -12,7 +12,7 @@
               x-data="{ number: '{{ old('card_number') }}', format(v) { return v.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim() } }">
             @csrf
             <div class="flex h-36 flex-col justify-between rounded-xl bg-gradient-to-br from-ink-800 to-ink-950 p-5 text-white shadow-lg" dir="ltr">
-                <div class="flex items-center justify-between"><span class="text-sm opacity-80">Midad Pay</span><span class="h-7 w-10 rounded bg-gold-300/80"></span></div>
+                <div class="flex items-center justify-between"><span class="text-sm opacity-80">Antika Pay</span><span class="h-7 w-10 rounded bg-gold-300/80"></span></div>
                 <div class="font-mono text-xl tracking-widest" x-text="number ? format(number) : '•••• •••• •••• ••••'"></div>
             </div>
             <div><label class="label" for="card_name">{{ __('Name on card') }}</label><input id="card_name" name="card_name" value="{{ old('card_name', auth()->user()->name) }}" class="input" required autocomplete="cc-name"><x-input-error :messages="$errors->get('card_name')" class="mt-1" /></div>

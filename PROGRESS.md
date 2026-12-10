@@ -1,4 +1,4 @@
-# PROGRESS — Midad bookstore
+# PROGRESS — Antika bookstore
 
 Build log so work can resume after an interruption. Steps follow the approved plan.
 

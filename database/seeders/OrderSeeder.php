@@ -22,7 +22,7 @@ class OrderSeeder extends Seeder
         $books = Book::all()->groupBy('category_id');
         $categoryIds = $books->keys()->all();
         $customers = User::where('email', 'like', '%@example.com')->get();
-        $demo = User::where('email', 'customer@midad.test')->first();
+        $demo = User::where('email', 'customer@antika.test')->first();
 
         // The demo customer gets one order in each status, with fixed books, so the demo is predictable.
         $fixed = [
@@ -41,7 +41,7 @@ class OrderSeeder extends Seeder
             $customer = $customers[$n % $customers->count()];
             $main = $categoryIds[mt_rand(0, count($categoryIds) - 1)];
             $pool = $books[$main]->concat(mt_rand(0, 2) === 0 ? $books[$categoryIds[mt_rand(0, count($categoryIds) - 1)]] : collect());
-            $items = $pool->shuffle(mt_rand())->take(mt_rand(1, 4))->map(fn ($b) => [$b, mt_rand(1, 10) > 8 ? 2 : 1])->values()->all();
+            $items = $pool->sortBy(fn () => mt_rand())->values()->take(mt_rand(1, 4))->map(fn ($b) => [$b, mt_rand(1, 10) > 8 ? 2 : 1])->values()->all();
 
             $daysAgo = mt_rand(0, 30);
             // Older orders are further along; a few of each are cancelled.
@@ -56,10 +56,10 @@ class OrderSeeder extends Seeder
 
         // A year of finished orders before that, growing month by month, so the dashboard charts have history.
         // The demo customer is left out so her recommendations stay predictable.
-        $others = $customers->where('email', '!=', 'customer@midad.test')->values();
+        $others = $customers->where('email', '!=', 'customer@antika.test')->values();
         for ($n = 0; $n < 140; $n++) {
             $main = $categoryIds[mt_rand(0, count($categoryIds) - 1)];
-            $items = $books[$main]->shuffle(mt_rand())->take(mt_rand(1, 3))->map(fn ($b) => [$b, mt_rand(1, 10) > 8 ? 2 : 1])->values()->all();
+            $items = $books[$main]->sortBy(fn () => mt_rand())->values()->take(mt_rand(1, 3))->map(fn ($b) => [$b, mt_rand(1, 10) > 8 ? 2 : 1])->values()->all();
             $daysAgo = 31 + (int) floor(334 * (1 - sqrt(mt_rand(0, 1000) / 1000))); // fewer orders the further back, so sales grow over the year
             $status = $n % 11 === 0 ? 'cancelled' : 'delivered';
             $this->makeOrder($others[$n % $others->count()], $items, $status, mt_rand(0, 1) ? 'card' : 'cod', now()->subDays($daysAgo)->setTime(mt_rand(8, 22), mt_rand(0, 59)));
@@ -83,7 +83,7 @@ class OrderSeeder extends Seeder
 
         $order = Order::create([
             'user_id' => $user->id,
-            'number' => 'MD-'.$at->format('ymd').'-'.mt_rand(1000, 9999),
+            'number' => 'AN-'.$at->format('ymd').'-'.mt_rand(1000, 9999),
             'status' => $status,
             'payment_method' => $method,
             'payment_status' => $status === 'cancelled' && $method === 'card' ? 'refunded' : ($paid ? 'paid' : 'pending'),
