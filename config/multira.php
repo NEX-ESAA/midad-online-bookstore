@@ -151,7 +151,8 @@ return [
     'routes' => [
         'enabled' => true,
         'prefix' => 'multira',
-        'middleware' => ['web'],
+        // These routes edit stored translations; the store does not use them, so only admins may reach them.
+        'middleware' => ['web', 'auth', 'can:admin.access'],
     ],
 
     /*

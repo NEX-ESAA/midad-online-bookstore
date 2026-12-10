@@ -45,12 +45,14 @@ class AdminTest extends TestCase
         $this->actingAs(User::where('email', 'customer@antika.test')->first());
         $this->get(route('admin.dashboard'))->assertForbidden();
         $this->get(route('role-permession.roles.index'))->assertForbidden();
+        $this->post(route('multira.translations.update', ['categories', 'name']))->assertForbidden();
         $this->get(route('dashboard'))->assertRedirect(route('orders.index'));
     }
 
     public function test_guests_are_sent_to_login(): void
     {
         $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
+        $this->post(route('multira.translations.update', ['categories', 'name']))->assertRedirect(route('login'));
     }
 
     public function test_roles_limit_what_staff_can_do(): void

@@ -141,7 +141,7 @@ figcaption { font-size: 9pt; color: var(--muted); margin-top: 5px; }
   <div class="stat"><b>59</b><span>اختباراً آلياً ناجحاً</span></div>
   <div class="stat"><b>66</b><span>صفحة ومكوّن Blade</span></div>
   <div class="stat"><b>2</b><span>لغتان: العربية والإنجليزية</span></div>
-  <div class="stat"><b>4</b><span>أدوار جاهزة للمستخدمين</span></div>
+  <div class="stat"><b>3</b><span>أدوار جاهزة للموظفين</span></div>
   <div class="stat"><b>2</b><span>وضعا عرض: فاتح وداكن</span></div>
 </div>
 
@@ -191,10 +191,10 @@ figcaption { font-size: 9pt; color: var(--muted); margin-top: 5px; }
   <tr><td><strong>Tailwind CSS 3</strong></td><td>التنسيق والتصميم المتجاوب</td><td>تصميم سريع ومتّسق، ويدعم الخصائص المنطقية (start/end) التي تنعكس تلقائياً بين العربية والإنجليزية.</td></tr>
   <tr><td><strong>Alpine.js</strong></td><td>التفاعل الخفيف في المتصفح: القوائم، والسلايدر، ومعاينة الغلاف، وزر الوضع الداكن</td><td>مكتبة صغيرة تُكتب داخل HTML مباشرة، ولا تحتاج تطبيق JavaScript كاملاً.</td></tr>
   <tr><td><strong>Vite</strong></td><td>تجميع ملفات CSS و JavaScript وضغطها</td><td>أداة البناء الافتراضية في Laravel، سريعة جداً.</td></tr>
-  <tr><td><strong>SQLite</strong></td><td>قاعدة البيانات</td><td>ملف واحد لا يحتاج خادماً، فيعمل المشروع على أي جهاز وقت العرض دون إعداد. ويمكن نقله إلى MySQL بتغيير سطر في الإعدادات.</td></tr>
+  <tr><td><strong>SQLite</strong></td><td>قاعدة البيانات</td><td>ملف واحد لا يحتاج خادماً، فيعمل المشروع على أي جهاز وقت العرض دون إعداد. ويمكن نقله إلى MySQL بتغيير إعدادات الاتصال، مع مراجعة استعلام البحث. </td></tr>
   <tr><td><strong>melbedran/multira</strong></td><td>الترجمة واللغات واتجاه الصفحة</td><td>يضيف بادئة اللغة للروابط (<code>/ar</code> و <code>/en</code>)، ويحدد الاتجاه RTL/LTR، ويترجم محتوى قاعدة البيانات.</td></tr>
   <tr><td><strong>melbedran/role-permession</strong></td><td>الأدوار والصلاحيات</td><td>يعرّف أدواراً تجمع صلاحيات (سماح أو منع)، ويربطها بنظام Gate في Laravel.</td></tr>
-  <tr><td><strong>ApexCharts</strong></td><td>الرسوم البيانية في لوحة التحكم</td><td>مكتبة رسوم مجانية (MIT) جميلة وتفاعلية، تُحمَّل في صفحات الإدارة فقط.</td></tr>
+  <tr><td><strong>ApexCharts</strong></td><td>الرسوم البيانية في لوحة التحكم</td><td>مكتبة رسوم جميلة وتفاعلية، مجانية للاستخدام التعليمي والمنظمات الصغيرة (ترخيص Community)، تُحمَّل في صفحات الإدارة فقط.</td></tr>
   <tr><td><strong>تصميم TailAdmin</strong></td><td>شكل لوحة التحكم</td><td>قالب لوحات تحكم مجاني (MIT) مبني على Tailwind؛ أُعيد بناء شكله بـ Blade.</td></tr>
   <tr><td><strong>خط Cairo</strong></td><td>الخط العربي والإنجليزي</td><td>خط عربي حديث وواضح (ترخيص OFL)، محفوظ داخل المشروع فيعمل دون إنترنت.</td></tr>
   <tr><td><strong>Python + Pillow</strong></td><td>أدوات مساعدة لمرة واحدة: تحميل الأغلفة وتوليد أغلفة للكتب الأخرى</td><td>معالجة الصور وكتابة النص العربي عليها بتشكيل صحيح.</td></tr>
@@ -254,7 +254,7 @@ public/images, fonts       logo, banners, icons, book covers, Cairo font
 tests/Feature/             automated tests</code></pre>
 
 <h2>4.5 تنظيم المسارات</h2>
-<p>كل المسارات في <code>routes/web.php</code>، وتنقسم إلى ثلاث مجموعات:</p>
+<p>مسارات المتجر ولوحة التحكم في <code>routes/web.php</code> (ومسارات الدخول والتسجيل من Breeze في <code>routes/auth.php</code>)، وتنقسم إلى ثلاث مجموعات:</p>
 <ol>
   <li><strong>مسارات عامة:</strong> الرئيسية، والكتالوج، والتصنيفات، وصفحة الكتاب، والسلة. متاحة للزائر.</li>
   <li><strong>مسارات العميل المسجّل</strong> (وسيط <code>auth</code>): قائمة الرغبات، والمراجعات، وإتمام الطلب، والطلبات، والدفع، والعناوين، والملف الشخصي.</li>
@@ -284,7 +284,7 @@ tests/Feature/             automated tests</code></pre>
 <h2>5.1 مخطط الكيانات والعلاقات (ERD)</h2>
 <div class="erd">
   <div class="ent"><b>users</b><div>id <i>PK</i><br>name, email, phone<br>password<br>super_admin, is_active</div></div>
-  <div class="ent"><b>categories</b><div>id <i>PK</i><br>name (ar/en), slug<br>icon, color<br>sort_order, is_active</div></div>
+  <div class="ent"><b>categories</b><div>id <i>PK</i><br>name, description, slug<br>icon, color<br>sort_order, is_active</div></div>
   <div class="ent"><b>books</b><div>id <i>PK</i>, category_id <i>FK</i><br>title, author, isbn, publisher<br>price, stock, low_stock_threshold<br>cover, rating_avg, rating_count<br>sales_count, search_text, is_featured</div></div>
   <div class="ent"><b>addresses</b><div>id <i>PK</i>, user_id <i>FK</i><br>recipient, phone<br>city, district, street<br>is_default</div></div>
   <div class="ent"><b>orders</b><div>id <i>PK</i>, user_id <i>FK</i><br>number, status<br>payment_method, payment_status<br>subtotal, shipping, total<br>ship_*, paid/shipped/delivered_at</div></div>
@@ -306,7 +306,7 @@ users &gt;──&lt; roles   (role_user)      roles ──&lt; role_abilities</c
   <thead><tr><th style="width:20%">الجدول</th><th>الغرض والملاحظات</th></tr></thead>
   <tr><td><code>users</code></td><td>كل المستخدمين في جدول واحد: العملاء والموظفون. <code>super_admin</code> للمدير العام، و <code>is_active</code> لإيقاف الحساب.</td></tr>
   <tr><td><code>addresses</code></td><td>عناوين الشحن المحفوظة للعميل، وأحدها افتراضي.</td></tr>
-  <tr><td><code>categories</code></td><td>التصنيفات، والاسم مخزّن باللغتين، و <code>slug</code> لرابط مقروء.</td></tr>
+  <tr><td><code>categories</code></td><td>التصنيفات بالعربية، وترجمتها الإنجليزية في <code>lang/en.json</code> عبر حزمة الترجمة، و <code>slug</code> لرابط مقروء.</td></tr>
   <tr><td><code>books</code></td><td>الكتب وكل بياناتها، مع أعمدة محسوبة مسبقاً للسرعة.</td></tr>
   <tr><td><code>orders</code></td><td>الطلب: رقمه (مثل <code>AN-261205-1336</code>)، وحالته، وطريقة الدفع وحالته، والمبالغ، ونسخة من عنوان الشحن، ووقت كل حالة.</td></tr>
   <tr><td><code>order_items</code></td><td>الكتب داخل الطلب، مع نسخ العنوان والسعر وقت الشراء.</td></tr>
@@ -358,7 +358,7 @@ users &gt;──&lt; roles   (role_user)      roles ──&lt; role_abilities</c
 <figure><img src="img/payment.jpg" alt=""><figcaption>الشكل 9: صفحة الدفع بالبطاقة (وضع تجريبي)</figcaption></figure>
 
 <h2>6.5 طلباتي وتتبّع الطلب</h2>
-<p>صفحة «طلباتي» تعرض كل طلبات العميل مع تبويبات حسب الحالة. وصفحة الطلب تعرض شريط تتبّع بالمراحل (قيد التجهيز ← تم الشحن ← تم التوصيل) مع تاريخ ووقت كل مرحلة، وتسمح بإلغاء الطلب ما دام «قيد التجهيز».</p>
+<p>صفحة «طلباتي» تعرض كل طلبات العميل في جدول، مع حالة كل طلب وطريقة دفعه ومبلغه. وصفحة الطلب تعرض شريط تتبّع بالمراحل (قيد التجهيز ← تم الشحن ← تم التوصيل) مع تاريخ ووقت كل مرحلة، وتسمح بإلغاء الطلب ما دام «قيد التجهيز».</p>
 <figure class="half"><img src="img/orders.jpg" alt=""><figcaption>الشكل 10: قائمة طلبات العميل</figcaption></figure>
 <figure class="half"><img src="img/order-track.jpg" alt=""><figcaption>الشكل 11: تتبّع حالة الطلب</figcaption></figure>
 
@@ -386,7 +386,7 @@ users &gt;──&lt; roles   (role_user)      roles ──&lt; role_abilities</c
 <figure><img src="img/admin-dashboard-2.jpg" alt=""><figcaption>الشكل 16: رسم المبيعات اليومية وأحدث الطلبات والطلبات حسب الحالة</figcaption></figure>
 
 <h2>7.2 إدارة الطلبات</h2>
-<p>جدول بكل الطلبات مع تبويبات حسب الحالة وعدد كل منها، وبحث برقم الطلب أو اسم العميل. صفحة الطلب تعرض الكتب والمبالغ وبيانات الشحن والدفع، وأزرار نقل الطلب إلى الحالة التالية المسموحة فقط.</p>
+<p>جدول بكل الطلبات مع تبويبات حسب الحالة وعدد كل منها، وبحث برقم الطلب أو اسم المستلم. صفحة الطلب تعرض الكتب والمبالغ وبيانات الشحن والدفع، وأزرار نقل الطلب إلى الحالة التالية المسموحة فقط.</p>
 <figure><img src="img/admin-orders.jpg" alt=""><figcaption>الشكل 17: قائمة الطلبات في لوحة التحكم</figcaption></figure>
 <figure><img src="img/admin-order.jpg" alt=""><figcaption>الشكل 18: تفاصيل طلب وأزرار تغيير الحالة</figcaption></figure>
 
@@ -400,7 +400,7 @@ users &gt;──&lt; roles   (role_user)      roles ──&lt; role_abilities</c
 <figure><img src="img/admin-inventory.jpg" alt=""><figcaption>الشكل 21: إدارة المخزون وتنبيهات الانخفاض</figcaption></figure>
 
 <h2>7.5 المراجعات والعملاء</h2>
-<p>المراجعات الجديدة تنتظر الاعتماد، ويمكن اعتمادها أو حذفها، مع تبويبات «بانتظار الاعتماد» و«معتمدة». وصفحة العملاء تعرض كل عميل وعدد طلباته ومجموع مشترياته، مع إمكانية إيقاف الحساب أو تفعيله.</p>
+<p>المراجعات الجديدة تنتظر الاعتماد، ويمكن اعتمادها أو حذفها، مع تبويبات «بانتظار الاعتماد» و«معتمدة». وصفحة العملاء تعرض كل الحسابات (عملاء وموظفين) مع عدد طلبات كل حساب ومجموع طلباته غير الملغاة، مع إمكانية إيقاف الحساب أو تفعيله.</p>
 <figure class="half"><img src="img/admin-reviews.jpg" alt=""><figcaption>الشكل 22: اعتماد المراجعات</figcaption></figure>
 <figure class="half"><img src="img/admin-customers.jpg" alt=""><figcaption>الشكل 23: إدارة العملاء</figcaption></figure>
 
@@ -410,8 +410,8 @@ users &gt;──&lt; roles   (role_user)      roles ──&lt; role_abilities</c
   <thead><tr><th>الحساب</th><th>الدور</th><th>ما يراه</th></tr></thead>
   <tr><td><code>admin@antika.test</code></td><td>المدير العام</td><td>كل شيء، ومنه الأدوار والصلاحيات.</td></tr>
   <tr><td>—</td><td>مدير المتجر</td><td>كل الصلاحيات (22 صلاحية).</td></tr>
-  <tr><td><code>inventory@antika.test</code></td><td>موظف المخزون</td><td>الكتب والمخزون وعرض التصنيفات فقط.</td></tr>
-  <tr><td><code>support@antika.test</code></td><td>خدمة العملاء</td><td>الطلبات والعملاء والمراجعات فقط.</td></tr>
+  <tr><td><code>inventory@antika.test</code></td><td>موظف المخزون</td><td>الإحصائيات، والكتب، والمخزون، وعرض التصنيفات فقط.</td></tr>
+  <tr><td><code>support@antika.test</code></td><td>خدمة العملاء</td><td>الإحصائيات، والطلبات، والعملاء، والمراجعات فقط.</td></tr>
 </table>
 <figure><img src="img/admin-roles.jpg" alt=""><figcaption>الشكل 24: تعديل صلاحيات دور «موظف المخزون»</figcaption></figure>
 
@@ -487,7 +487,7 @@ public static function shippingFor(float $subtotal): float
 }</code></pre>
 
 <h2>8.3 إتمام الطلب داخل معاملة قاعدة بيانات</h2>
-<p>إنشاء الطلب أهم عملية في المتجر، وأخطرها: لو طلب عميلان آخر نسخة من كتاب في اللحظة نفسها، يجب ألا تُباع النسخة مرتين. لذلك تجري العملية كلها داخل <strong>معاملة (Transaction)</strong>: إما أن تنجح كل خطواتها معاً، أو تُلغى كلها.</p>
+<p>إنشاء الطلب أهم عملية في المتجر، وأخطرها: لو طلب عميلان آخر نسخة من كتاب في اللحظة نفسها، يجب ألا تُباع النسخة مرتين. لذلك يجري إنشاء الطلب وعناصره وخصم المخزون داخل <strong>معاملة (Transaction)</strong>: إما أن تنجح كل خطواتها معاً، أو تُلغى كلها.</p>
 <div class="file">الملف: <code>app/Http/Controllers/Store/CheckoutController.php</code></div>
 <pre><code>$order = DB::transaction(function () use ($raw, $user, $data, $address) {
     <span class="c">// re-read the books inside the transaction and lock their rows</span>
@@ -497,7 +497,8 @@ public static function shippingFor(float $subtotal): float
         $book = $books[$bookId] ?? null;
         if (! $book || $book->stock &lt; $qty) {
             <span class="c">// throwing here rolls back everything: nothing is saved or deducted</span>
-            throw ValidationException::withMessages(['cart' => __('":title" does not have enough stock.')]);
+            throw ValidationException::withMessages(['cart' => __('":title" does not have enough stock. Please update your cart.',
+                ['title' => $book?->title ?? '#'.$bookId])]);
         }
         $items[] = ['book_id' => $book->id, 'title' => $book->title, 'price' => $book->price,
                     'quantity' => $qty, 'line_total' => round($book->price * $qty, 2)];
@@ -520,6 +521,7 @@ public static function shippingFor(float $subtotal): float
   <li>العنوان المحفوظ يُجلب من عناوين المستخدم نفسه فقط (<code>$user->addresses()->findOrFail</code>)، فلا يمكن استخدام عنوان شخص آخر.</li>
   <li>بعد نجاح المعاملة تُفرَّغ السلة، ويُوجَّه العميل إلى صفحة الدفع إن اختار البطاقة.</li>
 </ul>
+<div class="note"><strong>عن الطلبات المتزامنة:</strong> في MySQL أو PostgreSQL يقفل <code>lockForUpdate</code> صفوف الكتب، فينتظر الطلب الثاني حتى ينتهي الأول، ثم يجد المخزون الجديد ويُرفض إن لم يكفِ. أما SQLite المستخدمة في العرض فلا تدعم قفل الصفوف، بل تنفّذ عمليات الكتابة واحدة تلو الأخرى على مستوى الملف كله. لذلك الحماية الكاملة من الطلبات المتزامنة تكون عند التشغيل الفعلي على MySQL أو PostgreSQL.</div>
 
 <h2>8.4 بوابة الدفع التجريبية وخوارزمية Luhn</h2>
 <p>بدل ربط المشروع ببنك حقيقي، صُممت بوابة تجريبية تتصرف مثل البوابات الحقيقية. أهم جزء فيها خوارزمية <strong>Luhn</strong>، وهي الخوارزمية التي تستخدمها كل البطاقات المصرفية لاكتشاف الأرقام الخاطئة:</p>
@@ -544,7 +546,7 @@ public static function shippingFor(float $subtotal): float
 <ul>
   <li>بعد Luhn تتحقق البوابة من أن تاريخ الانتهاء لم يمضِ، ومن أن رمز التحقق 3 أو 4 أرقام.</li>
   <li>البطاقة <code>4000 0000 0000 0002</code> تُرفض دائماً لتجربة حالة «رُفضت البطاقة»، والبطاقة <code>4242 4242 4242 4242</code> تنجح.</li>
-  <li>عند النجاح يُحفظ مرجع العملية (<code>DEMO-...</code>) وآخر 4 أرقام فقط. رقم البطاقة كاملاً ورمز التحقق لا يُحفظان أبداً.</li>
+  <li>عند النجاح يُحفظ مرجع العملية (<code>DEMO-...</code>) وآخر 4 أرقام فقط. رقم البطاقة كاملاً ورمز التحقق لا يُحفظان في الطلب، ولا حتى في الجلسة: إذا فشل التحقق من النموذج لا يُعاد ملء هذين الحقلين (<code>dontFlash</code> في <code>bootstrap/app.php</code>)، وهذا مُختبر آلياً.</li>
 </ul>
 
 <h2>8.5 حالات الطلب: آلة حالات (State Machine)</h2>
@@ -559,23 +561,32 @@ public static function shippingFor(float $subtotal): float
 
 public function transitionTo(string $status): void
 {
-    if (! $this->canMoveTo($status)) {
-        throw new InvalidArgumentException("Cannot move order {$this->number} from {$this->status} to {$status}.");
+    if (! $this-&gt;canMoveTo($status)) {
+        throw new InvalidArgumentException("Cannot move order {$this-&gt;number} from {$this-&gt;status} to {$status}.");
     }
+
     DB::transaction(function () use ($status) {
-        $changes = ['status' => $status, $status.'_at' => now()];   <span class="c">// time of each step</span>
+        $now = now();
+        $changes = ['status' =&gt; $status, $status.'_at' =&gt; $now];
+
         if ($status === 'cancelled') {
-            foreach ($this->items()->with('book')->get() as $item) {
-                $item->book?->increment('stock', $item->quantity);    <span class="c">// return to stock</span>
+            foreach ($this-&gt;items()-&gt;with('book')-&gt;get() as $item) {
+                if ($item-&gt;book) {
+                    $item-&gt;book-&gt;increment('stock', $item-&gt;quantity);
+                    $item-&gt;book-&gt;decrement('sales_count', min($item-&gt;quantity, $item-&gt;book-&gt;sales_count));
+                }
             }
-            if ($this->payment_status === 'paid') {
+            if ($this-&gt;payment_status === 'paid') {
                 $changes['payment_status'] = 'refunded';
             }
         }
-        if ($status === 'delivered' && $this->payment_status === 'pending') {
-            $changes['payment_status'] = 'paid';                      <span class="c">// cash collected</span>
+
+        if ($status === 'delivered' &amp;&amp; $this-&gt;payment_status === 'pending') {
+            $changes['payment_status'] = 'paid';
+            $changes['paid_at'] = $now;
         }
-        $this->update($changes);
+
+        $this-&gt;update($changes);
     });
 }</code></pre>
 <div class="flow" dir="rtl">
@@ -585,7 +596,7 @@ public function transitionTo(string $status): void
   <span style="width:24px"></span>
   <div class="box" style="border-color:#c0392b">ملغي<small>cancelled: من الحالتين الأوليين فقط</small></div>
 </div>
-<p>النتيجة: لا يمكن القفز من «قيد التجهيز» إلى «تم التوصيل» مباشرة، ولا تعديل طلب مكتمل أو ملغي. الإلغاء يعيد الكتب للمخزون، والدفع النقدي يصبح «مدفوعاً» عند التوصيل.</p>
+<p>النتيجة: لا يمكن القفز من «قيد التجهيز» إلى «تم التوصيل» مباشرة، ولا تعديل طلب مكتمل أو ملغي. الإلغاء يعيد الكتب للمخزون ويُنقص عداد المبيعات، وإن كان الطلب مدفوعاً بالبطاقة تصبح حالة الدفع «مسترد» (استرداد محاكى، لأن البوابة تجريبية). والدفع النقدي يصبح «مدفوعاً» مع تسجيل وقته عند التوصيل.</p>
 
 <h2>8.6 نظام التوصيات</h2>
 <p><strong>«مقترحة لك»</strong> يعتمد على ما يفعله المستخدم، ولكل نوع من النشاط وزن يعبّر عن قوة الاهتمام:</p>
@@ -610,8 +621,8 @@ $picks = Book::active()->where('stock', '>', 0)
         + 2 * ($authorScore[$b->author] ?? 0)            <span class="c">// same author counts double</span>
         + $b->rating_avg / 5)                            <span class="c">// small boost for well-rated books</span>
     ->take($limit);</code></pre>
-<p><strong>مثال من البيانات:</strong> العميلة التجريبية اشترت روايتين لنجيب محفوظ، فحصل المؤلف على 3 + 3 = 6 نقاط تُضاعف إلى 12، فكان أول اقتراح لها روايته الثالثة «اللص والكلاب». وإن لم تكفِ النتائج، يُكمَل بالكتب الأكثر مبيعاً، وهذا ما يراه الزائر غير المسجّل أيضاً.</p>
-<p><strong>«اشتروا أيضاً»</strong> في صفحة الكتاب: يبحث في الطلبات غير الملغاة التي تحتوي هذا الكتاب، ويعدّ الكتب الأخرى فيها، ويرتّبها حسب عدد مرات شرائها معه. هذه فكرة «تحليل سلة السوق» (Market Basket Analysis) المستخدمة في المتاجر الكبيرة.</p>
+<p><strong>مثال من البيانات:</strong> العميلة التجريبية اشترت روايتين لنجيب محفوظ، فحصل المؤلف على 3 + 3 = 6 نقاط تُضاعف إلى 12، فكان أول اقتراح لها روايته الثالثة «اللص والكلاب». وإن لم تكفِ النتائج، يُكمَل بالكتب الأكثر مبيعاً. أما الزائر غير المسجّل فلا يظهر له هذا القسم، ويرى قسم «الأكثر مبيعاً» العام.</p>
+<p><strong>«اشتروا أيضاً»</strong> في صفحة الكتاب: يبحث في الطلبات غير الملغاة التي تحتوي هذا الكتاب، ويعدّ الكتب الأخرى فيها، ويرتّبها حسب عدد مرات شرائها معه، وإن كانت قليلة يُكمَل بكتب من التصنيف نفسه بأعلى تقييم. هذه فكرة «تحليل سلة السوق» (Market Basket Analysis) المستخدمة في المتاجر الكبيرة.</p>
 
 <h2>8.7 الصلاحيات والوسطاء</h2>
 <p>الحماية على ثلاث طبقات:</p>
@@ -620,7 +631,7 @@ $picks = Book::active()->where('stock', '>', 0)
   <li><strong>المتحكم:</strong> كل عملية تتحقق من صلاحيتها، مثل <code>Gate::authorize('books.create')</code>، فالموظف الذي لا يملكها يحصل على خطأ 403 حتى لو كتب الرابط يدوياً.</li>
   <li><strong>الواجهة:</strong> القائمة والأزرار تظهر فقط لمن يملك الصلاحية (<code>@can</code>)، لتكون الواجهة نظيفة.</li>
 </ol>
-<p>والوسيط <code>EnsureUserIsActive</code> يُخرج أي حساب أوقفته الإدارة فوراً، حتى لو كان داخلاً في تلك اللحظة:</p>
+<p>والوسيط <code>EnsureUserIsActive</code> يُخرج أي حساب أوقفته الإدارة عند أول طلب يرسله بعد الإيقاف، حتى لو كان داخلاً في تلك اللحظة:</p>
 <div class="file">الملف: <code>app/Http/Middleware/EnsureUserIsActive.php</code></div>
 <pre><code>public function handle(Request $request, Closure $next): Response
 {
@@ -636,12 +647,16 @@ $picks = Book::active()->where('stock', '>', 0)
 <h2>8.8 حساب إحصائيات لوحة التحكم</h2>
 <p>كل بطاقة تقارن آخر 30 يوماً بالثلاثين يوماً التي قبلها، وتحسب نسبة التغيّر. إذا كانت الفترة السابقة صفراً لا تُعرض نسبة، لأن القسمة على صفر لا معنى لها:</p>
 <div class="file">الملف: <code>app/Http/Controllers/Admin/DashboardController.php</code></div>
-<pre><code>$from = now()->subDays(30);
-$prevFrom = now()->subDays(60);
+<pre><code>$now = now();
+$from = $now->copy()->subDays(30);
+$prevFrom = $now->copy()->subDays(60);
 $sales = fn () => Order::where('status', '!=', 'cancelled');    <span class="c">// cancelled orders are not sales</span>
 
-$revenue     = (float) $sales()->where('created_at', '>=', $from)->sum('total');
-$revenuePrev = (float) $sales()->whereBetween('created_at', [$prevFrom, $from])->sum('total');
+$current = $sales()->where('created_at', '>=', $from);
+$previous = $sales()->whereBetween('created_at', [$prevFrom, $from]);
+$revenue = (float) (clone $current)->sum('total');
+$revenuePrev = (float) (clone $previous)->sum('total');
+<span class="c">// ... orders, new customers and average order are computed the same way</span>
 
 private function change(float $current, float $previous): ?float
 {
@@ -653,11 +668,11 @@ private function change(float $current, float $previous): ?float
 <h1 id="ch9"><span class="num">9</span>اللغتان والوضع الداكن</h1>
 <h2>9.1 العربية والإنجليزية</h2>
 <ul>
-  <li>كل رابط يبدأ باللغة: <code>/ar/books</code> أو <code>/en/books</code>، وزر في الأعلى يبدّل بينهما ويبقى في الصفحة نفسها.</li>
+  <li>روابط المتجر تحمل رمز اللغة: <code>/ar/books</code> أو <code>/en/books</code>، وزر في الأعلى يبدّل بينهما ويبقى في الصفحة نفسها.</li>
   <li>القالب يضع <code>&lt;html dir="rtl"&gt;</code> للعربية و <code>ltr</code> للإنجليزية، فتنعكس الصفحة كلها.</li>
   <li>التنسيق يستخدم خصائص منطقية في Tailwind (<code>ms-</code> و <code>ps-</code> و <code>start-</code>) بدل «يمين» و«يسار»، فتنعكس تلقائياً.</li>
   <li>نصوص الواجهة تُكتب بالإنجليزية في الكود داخل <code>__('...')</code>، وترجمتها العربية في <code>lang/ar.json</code>. فُحصت كل النصوص آلياً للتأكد من وجود ترجمة لكل منها.</li>
-  <li>أسماء التصنيفات ووصفها مخزّنة باللغتين، والتواريخ تظهر بأسماء الأشهر السورية (كانون الأول) في العربية.</li>
+  <li>أسماء التصنيفات ووصفها بالعربية في قاعدة البيانات، وترجمتها الإنجليزية في <code>lang/en.json</code> عبر حزمة الترجمة. والتواريخ تظهر بأسماء الأشهر السورية (كانون الأول) في العربية.</li>
   <li>عناوين الكتب وأسماء المؤلفين تبقى بلغة الكتاب نفسه، كما في أي متجر كتب.</li>
 </ul>
 <figure><img src="img/home-en.jpg" alt=""><figcaption>الشكل 25: النسخة الإنجليزية من اليسار إلى اليمين</figcaption></figure>
@@ -679,16 +694,16 @@ colors: { gray: vars('gray'), ink: vars('ink'), brand: vars('brand') }
 <h1 id="ch10"><span class="num">10</span>الأمان وحماية البيانات</h1>
 <table>
   <thead><tr><th style="width:28%">الخطر</th><th>الحماية في المشروع</th></tr></thead>
-  <tr><td>سرقة كلمات المرور</td><td>كلمات المرور مشفّرة بخوارزمية <strong>bcrypt</strong> باتجاه واحد، ولا تُخزَّن كنص أبداً.</td></tr>
-  <tr><td>تزوير الطلبات (CSRF)</td><td>كل نموذج يحمل رمزاً سرياً (<code>@csrf</code>) يتحقق منه Laravel، فلا يستطيع موقع آخر إرسال طلب باسم المستخدم.</td></tr>
-  <tr><td>حقن الشيفرات (XSS)</td><td>كل نص يُعرض عبر <code>{{ }}</code> في Blade، التي تحوّل رموز HTML إلى نص عادي.</td></tr>
-  <tr><td>حقن SQL</td><td>كل الاستعلامات عبر Eloquent بمعاملات مُمرَّرة منفصلة، وحتى البحث اليدوي يستخدم <code>?</code> مع تهريب الرموز الخاصة.</td></tr>
-  <tr><td>مدخلات غير صالحة</td><td>كل نموذج يمر بـ <code>validate()</code>: الأنواع، والأطوال، والقيم المسموحة، وأنواع الصور وحجمها (حتى 4 ميغابايت).</td></tr>
+  <tr><td>سرقة كلمات المرور</td><td>كلمات المرور تُخزَّن مُجزّأة (Hash) بخوارزمية <strong>bcrypt</strong> باتجاه واحد، ولا تُخزَّن كنص أبداً.</td></tr>
+  <tr><td>تزوير الطلبات (CSRF)</td><td>كل نموذج يغيّر البيانات (إرسال، تعديل، حذف) يحمل رمزاً سرياً (<code>@csrf</code>) يتحقق منه Laravel، فلا يستطيع موقع آخر إرسال طلب باسم المستخدم.</td></tr>
+  <tr><td>حقن الشيفرات (XSS)</td><td>النصوص تُعرض عبر <code>{{ }}</code> في Blade، التي تحوّل رموز HTML إلى نص عادي، والبيانات المرسلة للرسوم البيانية تمر عبر <code>@js</code> التي تهرّبها لـ JavaScript.</td></tr>
+  <tr><td>حقن SQL</td><td>كل قيمة يرسلها المستخدم تُمرَّر إلى قاعدة البيانات كمعامل منفصل (Eloquent)، وحتى استعلام البحث اليدوي يستخدم <code>?</code> مع تهريب الرموز الخاصة.</td></tr>
+  <tr><td>مدخلات غير صالحة</td><td>كل نموذج يرسل بيانات يمر بـ <code>validate()</code>: الأنواع، والأطوال، والقيم المسموحة، وأنواع الصور وحجمها (حتى 4 ميغابايت).</td></tr>
   <tr><td>الوصول لبيانات الآخرين</td><td>العميل لا يرى إلا طلباته وعناوينه. طلب رابط طلب لعميل آخر يعيد «غير موجود» (404) حتى لا يكشف وجوده.</td></tr>
   <tr><td>تجاوز الصلاحيات</td><td>ثلاث طبقات: المسار، والمتحكم (<code>Gate::authorize</code>)، والواجهة (<code>@can</code>). لا يمكن إيقاف المدير العام، ولا أن يوقف الموظف نفسه.</td></tr>
-  <tr><td>بيع أكثر من المخزون</td><td>التحقق من المخزون وخصمه داخل معاملة واحدة مع قفل الصفوف (<code>lockForUpdate</code>).</td></tr>
+  <tr><td>بيع أكثر من المخزون</td><td>التحقق من المخزون وخصمه داخل معاملة واحدة، مع قفل الصفوف (<code>lockForUpdate</code>) في MySQL وPostgreSQL (انظر 8.3).</td></tr>
   <tr><td>بيانات البطاقات</td><td>لا يُخزَّن رقم البطاقة ولا رمز التحقق، فقط آخر 4 أرقام ومرجع العملية.</td></tr>
-  <tr><td>الحسابات الموقوفة</td><td>الوسيط <code>EnsureUserIsActive</code> يُخرج الحساب الموقوف فوراً.</td></tr>
+  <tr><td>الحسابات الموقوفة</td><td>الوسيط <code>EnsureUserIsActive</code> يُخرج الحساب الموقوف عند أول طلب له بعد الإيقاف.</td></tr>
   <tr><td>تخمين الطلبات</td><td>رابط الطلب برقمه الخاص (<code>AN-</code> ثم التاريخ ثم 4 أرقام عشوائية) لا بالرقم التسلسلي.</td></tr>
 </table>
 
@@ -697,7 +712,7 @@ colors: { gray: vars('gray'), ink: vars('ink'), brand: vars('brand') }
 <p>كُتب <strong>59 اختباراً آلياً</strong> تحاكي استخدام الموقع الحقيقي: تفتح الصفحات، وترسل النماذج، وتتحقق من قاعدة البيانات بعد كل عملية. تعمل كلها بأمر واحد وتنجح كلها:</p>
 <pre><code>php artisan test
 
-  Tests:    59 passed (257 assertions)</code></pre>
+  Tests:    59 passed (265 assertions)</code></pre>
 <table>
   <thead><tr><th>ملف الاختبار</th><th>العدد</th><th>ما يختبره</th></tr></thead>
   <tr><td><code>ShoppingFlowTest</code></td><td>15</td><td>السلة، وإتمام الطلب بالدفع النقدي والبطاقة، ورفض البطاقة والبطاقة المنتهية، ومنع العميل من رؤية طلبات غيره أو دفعها، والعناوين، ونفاد المخزون أثناء الطلب، وإلغاء الطلب وإرجاع المخزون، والمراجعات (لمن اشترى فقط)، والتوصيات، وإيقاف الحساب.</td></tr>
@@ -737,11 +752,11 @@ colors: { gray: vars('gray'), ink: vars('ink'), brand: vars('brand') }
   <tr><td><code>RoleSeeder</code></td><td>الأدوار الثلاثة الجاهزة وصلاحياتها.</td></tr>
   <tr><td><code>CatalogSeeder</code></td><td>10 تصنيفات و78 كتاباً، منها 12 كتاباً في «أدب سوري»: حنا مينه، وزكريا تامر، وغادة السمان، ونزار قباني، وخالد خليفة، ومحمد الماغوط، وغيرهم.</td></tr>
   <tr><td><code>UserSeeder</code></td><td>المدير العام، وموظفان، و12 عميلاً بأسماء سورية متخيَّلة في مدن سورية مختلفة.</td></tr>
-  <tr><td><code>OrderSeeder</code></td><td>191 طلباً: طلبات الشهر الأخير بكل الحالات، وطلبات سنة كاملة سابقة تنمو شهراً بعد شهر لتظهر الرسوم البيانية.</td></tr>
-  <tr><td><code>ReviewSeeder</code></td><td>المراجعات (281 مراجعة) وقوائم الرغبات والمشاهدات.</td></tr>
+  <tr><td><code>OrderSeeder</code></td><td>191 طلباً: طلبات الشهر الأخير بكل الحالات، وطلبات سنة كاملة سابقة، تتزايد عموماً كلما اقتربت من الحاضر، لتظهر الرسوم البيانية.</td></tr>
+  <tr><td><code>ReviewSeeder</code></td><td>المراجعات (262 مراجعة، منها 230 معتمدة) وقوائم الرغبات والمشاهدات.</td></tr>
 </table>
 <ul>
-  <li><strong>البيانات ثابتة:</strong> البيانات العشوائية تستخدم بذرة ثابتة (<code>mt_srand</code>)، فتعطي النتيجة نفسها في كل مرة، وهذا مهم لثبات الاختبارات.</li>
+  <li><strong>البيانات ثابتة:</strong> البيانات العشوائية تستخدم بذرة ثابتة (<code>mt_srand</code>)، فتعطي البيانات نفسها في كل مرة (والتواريخ تُحسب نسبةً إلى يوم التعبئة)، وهذا مهم لثبات الاختبارات.</li>
   <li><strong>أغلفة الكتب:</strong> سكربت Python بحث عن كل كتاب في Open Library وحمّل غلافه الحقيقي (33 كتاباً). والكتب الأخرى وُلِّد لها غلاف أنيق يعرض العنوان والمؤلف بخط Cairo مع تشكيل صحيح للحروف العربية.</li>
   <li><strong>الشعار والبانرات وأيقونات التصنيفات:</strong> رُسمت خصيصاً للمشروع بصيغة SVG.</li>
   <li><strong>العمل دون إنترنت:</strong> كل الصور والخطوط محفوظة داخل المشروع، فيعمل الموقع كاملاً وقت العرض دون اتصال.</li>
@@ -751,12 +766,13 @@ colors: { gray: vars('gray'), ink: vars('ink'), brand: vars('brand') }
 <!-- ============ 13 ============ -->
 <h1 id="ch13"><span class="num">13</span>التثبيت والتشغيل وسيناريو العرض</h1>
 <h2>13.1 المتطلبات</h2>
-<p>PHP 8.2 أو أحدث (مع الإضافات <code>pdo_sqlite</code> و <code>intl</code> و <code>gd</code>)، و Composer 2، و Node.js 20 أو أحدث.</p>
+<p>PHP 8.2 أو أحدث (مع الإضافات <code>pdo_sqlite</code> و <code>intl</code> و <code>gd</code>)، و Composer 2، و Node.js 20.19 أو 22.12 أو أحدث.</p>
 <h2>13.2 التثبيت بأمرين</h2>
 <pre><code>git clone https://github.com/NEX-ESAA/antika-online-bookstore.git
 cd antika-online-bookstore
 composer run setup     # installs packages, creates the database with demo data, builds the frontend
 composer run dev       # starts the site at http://127.0.0.1:8000</code></pre>
+<div class="tip">تنبيه: <code>composer run setup</code> يُنشئ قاعدة البيانات من جديد، فتشغيله مرة ثانية يمسح كل البيانات ويعيد البيانات التجريبية.</div>
 <h2>13.3 حسابات التجربة</h2>
 <p>كلمة المرور لجميع الحسابات: <code>password</code></p>
 <table>
@@ -785,18 +801,18 @@ composer run dev       # starts the site at http://127.0.0.1:8000</code></pre>
 <!-- ============ 14 ============ -->
 <h1 id="ch14"><span class="num">14</span>أسئلة متوقعة من لجنة المناقشة وأجوبتها</h1>
 <div class="qa"><div class="q">لماذا اخترت Laravel؟</div><div class="a">لأنه أشهر إطار PHP، ويطبّق نمط MVC بشكل منظم، ويوفّر جاهزاً ما يحتاجه أي متجر: المصادقة، والتحقق من المدخلات، والحماية من CSRF وحقن SQL، وأداة Eloquent للتعامل مع قاعدة البيانات بالكائنات، ونظام الاختبارات. هذا سمح بالتركيز على منطق المتجر نفسه.</div></div>
-<div class="qa"><div class="q">لماذا SQLite وليس MySQL؟</div><div class="a">لأنه ملف واحد لا يحتاج خادماً، فيعمل المشروع على أي جهاز وقت العرض دون إعداد. والكود لا يعتمد على أي ميزة خاصة بـ SQLite، فالانتقال إلى MySQL يتم بتغيير إعدادات الاتصال في ملف <code>.env</code> فقط، ثم تشغيل الـ Migrations.</div></div>
+<div class="qa"><div class="q">لماذا SQLite وليس MySQL؟</div><div class="a">لأنه ملف واحد لا يحتاج خادماً، فيعمل المشروع على أي جهاز وقت العرض دون إعداد. والانتقال إلى MySQL يتم بتغيير إعدادات الاتصال في ملف <code>.env</code> ثم تشغيل الـ Migrations، مع مراجعة استعلام البحث، لأن طريقة تهريب الرموز في <code>LIKE</code> تختلف قليلاً بين قواعد البيانات.</div></div>
 <div class="qa"><div class="q">كيف يعمل البحث العربي؟</div><div class="a">نوحّد النص قبل المقارنة: نحذف التشكيل والتطويل، ونحوّل أ/إ/آ إلى ا، وة إلى ه، وى إلى ي. ونخزّن نسخة موحّدة من بيانات كل كتاب في عمود <code>search_text</code> عند حفظه، ونوحّد كلمات البحث بالطريقة نفسها، فتتطابق مهما اختلفت طريقة الكتابة.</div></div>
-<div class="qa"><div class="q">ماذا يحدث لو طلب عميلان آخر نسخة من كتاب في اللحظة نفسها؟</div><div class="a">إنشاء الطلب يجري داخل معاملة قاعدة بيانات، ونقرأ الكتاب داخلها مع قفل صفه (<code>lockForUpdate</code>). الطلب الثاني ينتظر حتى ينتهي الأول، ثم يجد المخزون صفراً فيُرفض برسالة واضحة، ولا يُخصم شيء.</div></div>
+<div class="qa"><div class="q">ماذا يحدث لو طلب عميلان آخر نسخة من كتاب في اللحظة نفسها؟</div><div class="a">إنشاء الطلب يجري داخل معاملة قاعدة بيانات، ونقرأ الكتاب داخلها مع طلب قفل صفه (<code>lockForUpdate</code>). في MySQL أو PostgreSQL ينتظر الطلب الثاني حتى ينتهي الأول، ثم يجد المخزون صفراً فيُرفض برسالة واضحة، ولا يُخصم شيء. أما SQLite المستخدمة في العرض فلا تدعم قفل الصفوف، لذلك نعتمد MySQL أو PostgreSQL عند التشغيل الفعلي.</div></div>
 <div class="qa"><div class="q">لماذا تنسخ سعر الكتاب في جدول عناصر الطلب بدل ربطه بجدول الكتب فقط؟</div><div class="a">لأن الطلب وثيقة تاريخية. لو تغيّر سعر الكتاب لاحقاً أو حُذف، يجب أن يبقى الطلب القديم بالسعر الذي دفعه العميل فعلاً. لذلك نحفظ العنوان والسعر وقت الشراء.</div></div>
 <div class="qa"><div class="q">كيف يعمل نظام التوصيات؟ هل هو ذكاء اصطناعي؟</div><div class="a">هو نظام توصيات قائم على المحتوى (Content-based) بأوزان: نعطي كل تصنيف وكل مؤلف نقاطاً حسب نشاط المستخدم (شراء 3، رغبة 2، مشاهدة 1)، ثم نرتّب الكتب التي لم يشترها. و«اشتروا أيضاً» يعتمد على تحليل الكتب التي تُشترى معاً في الطلبات نفسها. هذه أساليب كلاسيكية في أنظمة التوصية، وليست نموذج تعلّم آلي، لكنها قابلة للتطوير إلى ذلك.</div></div>
 <div class="qa"><div class="q">هل الدفع بالبطاقة حقيقي؟</div><div class="a">لا، هو بوابة تجريبية تحاكي البوابة الحقيقية: تتحقق من صحة رقم البطاقة بخوارزمية Luhn، ومن تاريخ الانتهاء ورمز التحقق، وتدعم حالة الرفض. ربطها ببوابة حقيقية يعني استبدال الصنف <code>DemoPayment</code> بصنف يستدعي واجهة البوابة، دون تغيير بقية الكود.</div></div>
 <div class="qa"><div class="q">كيف تمنع موظف المخزون من الوصول إلى الطلبات؟</div><div class="a">بثلاث طبقات: المسار يتطلب صلاحية الدخول للوحة، والمتحكم يتحقق من صلاحية العملية نفسها (<code>Gate::authorize</code>)، والواجهة تخفي الأقسام غير المسموحة. حتى لو كتب الموظف رابط الطلبات يدوياً سيحصل على خطأ 403، وهذا مُختبر آلياً.</div></div>
-<div class="qa"><div class="q">كيف تحمي الموقع من الاختراق؟</div><div class="a">كلمات المرور مشفّرة بـ bcrypt، وكل نموذج محمي برمز CSRF، وكل مخرجات Blade مُهرَّبة ضد XSS، وكل الاستعلامات بمعاملات ضد حقن SQL، وكل المدخلات تمر بالتحقق، والعميل لا يصل إلا لبياناته (التفاصيل في الفصل 10).</div></div>
-<div class="qa"><div class="q">كيف تعمل اللغتان؟</div><div class="a">حزمة multira تضيف بادئة اللغة للروابط وتحدد اتجاه الصفحة. نصوص الواجهة تُترجم من ملف <code>lang/ar.json</code>، وبيانات التصنيفات مخزّنة باللغتين. والتنسيق يستخدم خصائص منطقية (start/end) فينعكس تلقائياً.</div></div>
+<div class="qa"><div class="q">كيف تحمي الموقع من الاختراق؟</div><div class="a">كلمات المرور مُجزّأة بـ bcrypt، وكل نموذج يغيّر البيانات محمي برمز CSRF، ومخرجات Blade مُهرَّبة ضد XSS، وقيم المستخدم تُمرَّر كمعاملات ضد حقن SQL، وبيانات النماذج تمر بالتحقق، ورقم البطاقة لا يُحفظ حتى في الجلسة، والعميل لا يصل إلا لبياناته (التفاصيل في الفصل 10).</div></div>
+<div class="qa"><div class="q">كيف تعمل اللغتان؟</div><div class="a">حزمة multira تضيف بادئة اللغة للروابط وتحدد اتجاه الصفحة. نصوص الواجهة تُترجم من ملف <code>lang/ar.json</code>، وترجمة أسماء التصنيفات ووصفها في <code>lang/en.json</code>. والتنسيق يستخدم خصائص منطقية (start/end) فينعكس تلقائياً.</div></div>
 <div class="qa"><div class="q">كيف نفّذت الوضع الداكن دون تعديل كل الصفحات؟</div><div class="a">كل ألوان الموقع معرّفة كمتغيرات CSS في ملف واحد. Tailwind يقرأ الألوان من هذه المتغيرات، والوضع الداكن يغيّر قيمها فقط، فتتغيّر كل الصفحات معاً.</div></div>
 <div class="qa"><div class="q">كيف تأكدت أن المشروع يعمل بشكل صحيح؟</div><div class="a">بـ 59 اختباراً آلياً تغطي كل المسارات المهمة وتنجح كلها، وبتجربة يدوية في المتصفح لكل صفحة، وبفحص آلي لـ 400 صفحة للتأكد من عدم وجود روابط أو صور مكسورة.</div></div>
-<div class="qa"><div class="q">لماذا متوسط التقييم مخزّن في جدول الكتب وليس محسوباً؟</div><div class="a">للسرعة: حساب المتوسط من جدول المراجعات في كل عرض لكل كتاب مكلف. نخزّنه ونحدّثه فقط عند اعتماد مراجعة أو حذفها، ونحسبه من المراجعات المعتمدة فقط.</div></div>
+<div class="qa"><div class="q">لماذا متوسط التقييم مخزّن في جدول الكتب وليس محسوباً؟</div><div class="a">للسرعة: حساب المتوسط من جدول المراجعات في كل عرض لكل كتاب مكلف. نخزّنه ونعيد حسابه تلقائياً عند حفظ أي مراجعة أو حذفها، ونحسبه من المراجعات المعتمدة فقط. وتعديل مراجعة معتمدة يعيدها للاعتماد من جديد.</div></div>
 <div class="qa"><div class="q">لماذا لا تظهر المراجعة فوراً؟</div><div class="a">لمنع التعليقات المسيئة أو المزيفة: المراجعة تنتظر اعتماد الإدارة. ولا يكتبها إلا من اشترى الكتاب واستلمه، فكل مراجعة من مشترٍ حقيقي.</div></div>
 <div class="qa"><div class="q">ما الذي يمكن تطويره لاحقاً؟</div><div class="a">ربط بوابة دفع وشركة شحن حقيقيتين، وإشعارات بالبريد أو SMS عند تغيّر حالة الطلب، وكوبونات خصم، وتطبيق جوال، وتوصيات بالتعلّم الآلي (الفصل 15).</div></div>
 
@@ -827,7 +843,7 @@ composer run dev       # starts the site at http://127.0.0.1:8000</code></pre>
 <p>قدّم المشروع متجر كتب إلكترونياً متكاملاً موجّهاً للقارئ العربي في سوريا، يغطي رحلة العميل كاملة من البحث حتى استلام الطلب، ويزوّد الإدارة بأدوات المتابعة والتحكم. وأبرز ما يميّزه:</p>
 <ul>
   <li><strong>للمستخدم العربي من البداية:</strong> بحث عربي يفهم اختلاف كتابة الحروف، وواجهة RTL كاملة، وأسعار بالليرة السورية، وأدب سوري.</li>
-  <li><strong>حماية سلامة البيانات:</strong> إتمام الطلب داخل معاملة تمنع بيع أكثر من المخزون، وآلة حالات تضبط مسار الطلب.</li>
+  <li><strong>حماية سلامة البيانات:</strong> إتمام الطلب داخل معاملة تتحقق من المخزون وتخصمه معاً، وآلة حالات تضبط مسار الطلب.</li>
   <li><strong>توصيات مبنية على نشاط العميل:</strong> «مقترحة لك» حسب المشتريات والرغبات والمشاهدات، و«اشتروا أيضاً» من الطلبات الفعلية.</li>
   <li><strong>صلاحيات متعددة الطبقات:</strong> تسمح بتوزيع العمل على الموظفين بأمان.</li>
   <li><strong>جودة مثبتة:</strong> 59 اختباراً آلياً ناجحاً.</li>
@@ -845,7 +861,7 @@ composer run dev       # starts the site at http://127.0.0.1:8000</code></pre>
   <li>melbedran/multira — Laravel localization package</li>
   <li>melbedran/role-permession — Laravel roles &amp; permissions package</li>
   <li>ApexCharts Documentation — https://apexcharts.com/docs</li>
-  <li>TailAdmin Free Tailwind Dashboard Template (MIT) — https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template</li>
+  <li>TailAdmin Free Tailwind Dashboard Template (MIT license) — https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template</li>
   <li>Open Library Covers API — https://openlibrary.org/dev/docs/api/covers</li>
   <li>Cairo Font (SIL Open Font License) — https://fonts.google.com/specimen/Cairo</li>
   <li>Luhn algorithm — ISO/IEC 7812-1</li>

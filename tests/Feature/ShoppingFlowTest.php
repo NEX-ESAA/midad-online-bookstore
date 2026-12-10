@@ -123,6 +123,11 @@ class ShoppingFlowTest extends TestCase
         $card = ['card_name' => 'Sara', 'card_expiry' => now()->addYear()->format('m/y'), 'card_cvc' => '123'];
         $this->post(route('payments.store', $order), $card + ['card_number' => DemoPayment::DECLINE_CARD])->assertSessionHasErrors('card_number');
         $this->post(route('payments.store', $order), $card + ['card_number' => '1234 5678 9012 3456'])->assertSessionHasErrors('card_number');
+        // A form that fails validation keeps the name for re-display, never the card number or CVC.
+        $this->post(route('payments.store', $order), ['card_name' => 'Sara', 'card_number' => '4242424242424242', 'card_cvc' => '123'])->assertSessionHasErrors('card_expiry');
+        $this->assertSame('Sara', session('_old_input.card_name'));
+        $this->assertNull(session('_old_input.card_number'));
+        $this->assertNull(session('_old_input.card_cvc'));
         $this->assertSame('pending', $order->fresh()->payment_status);
 
         $this->post(route('payments.store', $order), $card + ['card_number' => '4242 4242 4242 4242'])->assertRedirect(route('orders.show', $order));

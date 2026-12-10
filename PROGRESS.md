@@ -30,7 +30,7 @@ Build log so work can resume after an interruption. Steps follow the approved pl
   - An HTTP crawl of 400 store pages in Arabic and English plus every image and script they load: no errors.
   - Firefox headless screenshots of the store and admin pages, checked by eye (RTL, fonts, covers).
 - Feature tests boot the app on a `/ar` request (`tests/TestCase.php`), because Multira reads the locale from the URL while it registers routes.
-- `composer run setup` was tested in a fresh clone: it installs, creates the SQLite file, seeds 78 books / 191 orders / 281 reviews / 15 users, links storage and builds assets. Running it again resets the database to the demo data.
+- `composer run setup` was tested in a fresh clone: it installs, creates the SQLite file, seeds 78 books / 191 orders / 262 reviews / 15 users, links storage and builds assets. Running it again resets the database to the demo data.
 - Books without an Open Library cover (45 of 78) have a generated cover and a demo ISBN under the 978-614 prefix with a valid check digit; they are sample values.
 - The Arabic README and the committee guide (`docs/دليل-المشروع.md`) were written last. The guide explains the structure, tables and every feature, and ends with a 5-minute demo script.
 
@@ -42,7 +42,7 @@ Build log so work can resume after an interruption. Steps follow the approved pl
 
 ## Admin redesign (2026-12-05, requested by the user)
 - The admin panel now follows the TailAdmin free dashboard template (MIT, github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template). The template is Tailwind 4; its look was rebuilt in Blade with the project's Tailwind 3 (brand colors and shadows added to tailwind.config.js, admin-only styles scoped under `body.admin`). No template file was copied as-is.
-- Added `apexcharts` (MIT) for the dashboard charts. balqis has no charting library, and a chart is an addition, not a replacement for a balqis package. It is loaded only by the admin entry `resources/js/admin.js` (about 230 KB gzipped).
+- Added `apexcharts` (dual license: the free Community license covers education and organizations under $2M; a larger commercial store would need a paid license) for the dashboard charts. balqis has no charting library, and a chart is an addition, not a replacement for a balqis package. It is loaded only by the admin entry `resources/js/admin.js` (about 230 KB gzipped).
 - `admin.js` starts Alpine itself after `charts.js`: importing `app.js` instead made the bundler start Alpine before the chart helpers existed.
 - OrderSeeder adds 140 finished orders spread over the previous year (not for the demo customer), so the monthly chart has history.
 - Dates use Carbon's `ar_SY` locale in Arabic, so months read "كانون الأول", not "ديسمبر".
@@ -52,3 +52,9 @@ Build log so work can resume after an interruption. Steps follow the approved pl
 - Dark theme leaning burgundy: every palette in tailwind.config.js reads a CSS variable from resources/css/theme.css, and html.dark swaps the values, so no view needed dark: classes. Ink and brand have separate text and background variables (dark headers stay deep burgundy, text turns light). Toggle: <x-theme-toggle>, early script: <x-theme-script>; choice saved in localStorage, default follows the system. Charts read the same variables and redraw on theme change.
 - Not themed: the roles & permissions pages (the package ships its own inline CSS).
 - Seeder fix: Collection::shuffle() ignores its seed in Laravel 12, so seeded orders changed on every reseed; replaced with sortBy(mt_rand).
+
+## Security fixes from the report review (2026-12-10)
+- Codex reviewed the defense report against the code and found two real issues, now fixed and tested:
+  - A payment form that failed validation flashed the card number and CVC into the (database) session as old input. `bootstrap/app.php` now lists them in `dontFlash`.
+  - Multira's translation update/delete routes (`/multira/translations/...`) were open to anyone. The store does not use them, so `config/multira.php` now requires `auth` + `admin.access`.
+- SQLite has no row locks, so `lockForUpdate` only protects concurrent checkouts on MySQL/PostgreSQL; the report says so.

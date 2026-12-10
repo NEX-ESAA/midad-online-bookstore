@@ -9,7 +9,7 @@ Antika متجر إلكتروني في سوريا للروايات والكتب �
 |---|---|
 | PHP | 8.2 أو أحدث، مع الإضافات `pdo_sqlite` و`intl` و`gd` و`fileinfo` |
 | Composer | 2 |
-| Node.js و npm | Node 20 أو أحدث |
+| Node.js و npm | Node 20.19 أو 22.12 أو أحدث |
 | قاعدة البيانات | SQLite (ملف واحد، لا يحتاج خادماً) |
 
 > على جهاز التطوير ثُبّت PHP وComposer داخل مجلد المستخدم في `~/.local/bin` دون صلاحيات المدير.
@@ -81,7 +81,7 @@ php artisan test                   # تشغيل الاختبارات (59 اخت�
 
 Laravel 12، وBreeze (Blade)، وTailwind CSS، وAlpine.js، وVite، وSQLite.
 الترجمة بحزمة `melbedran/multira`، والأدوار والصلاحيات بحزمة `melbedran/role-permession`.
-تصميم لوحة التحكم مأخوذ من قالب [TailAdmin](https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template) المجاني (ترخيص MIT)، والرسوم البيانية بمكتبة [ApexCharts](https://apexcharts.com) (ترخيص MIT).
+تصميم لوحة التحكم مأخوذ من قالب [TailAdmin](https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template) المجاني (ترخيص MIT)، والرسوم البيانية بمكتبة [ApexCharts](https://apexcharts.com) (ترخيص Community المجاني للاستخدام التعليمي والمنظمات الصغيرة).
 وهي التقنيات نفسها في المشروع المرجعي.
 
 ## مصادر الصور والخطوط

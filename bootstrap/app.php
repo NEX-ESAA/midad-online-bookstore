@@ -16,5 +16,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('home'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // A failed payment form must not keep the card number or CVC in the session as "old input".
+        $exceptions->dontFlash(['card_number', 'card_cvc']);
     })->create();
