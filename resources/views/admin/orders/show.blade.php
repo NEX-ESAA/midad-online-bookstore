@@ -27,7 +27,7 @@
                     @foreach ([['processing', $order->created_at], ['shipped', $order->shipped_at], ['delivered', $order->delivered_at], ['cancelled', $order->cancelled_at]] as [$step, $at])
                         <li @class(['rounded-lg border p-3', 'border-emerald-200 bg-emerald-50' => $at && $step !== 'cancelled', 'border-red-200 bg-red-50' => $at && $step === 'cancelled', 'border-gray-200 text-gray-400' => ! $at])>
                             <p class="font-semibold">{{ __('status.'.$step) }}</p>
-                            <p class="text-xs">{{ $at ? $at->translatedFormat('j M Y، H:i') : '—' }}</p>
+                            <p class="text-xs">{{ $at ? $at->translatedFormat('j M Y'.__(', ').'H:i') : '—' }}</p>
                         </li>
                     @endforeach
                 </ol>
@@ -59,7 +59,7 @@
             <div class="card p-5">
                 <h2 class="mb-2 font-bold">{{ __('Shipping address') }}</h2>
                 <p>{{ $order->ship_recipient }} · <span dir="ltr">{{ $order->ship_phone }}</span></p>
-                <p class="text-gray-600">{{ $order->ship_city }}، {{ $order->ship_address }}</p>
+                <p class="text-gray-600">{{ $order->ship_city }}{{ __(', ') }}{{ $order->ship_address }}</p>
                 @if ($order->notes)<p class="mt-2 rounded bg-gray-50 p-2 text-gray-600">{{ $order->notes }}</p>@endif
             </div>
             <div class="card p-5">

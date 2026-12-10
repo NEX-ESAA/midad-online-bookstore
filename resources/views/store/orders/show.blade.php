@@ -3,7 +3,7 @@
     <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-2xl font-bold text-ink-900">{{ __('Order') }} <span dir="ltr" class="font-mono">{{ $order->number }}</span></h1>
-            <p class="text-sm text-stone-500">{{ __('Placed on :date', ['date' => $order->created_at->translatedFormat('j F Y، H:i')]) }}</p>
+            <p class="text-sm text-stone-500">{{ __('Placed on :date', ['date' => $order->created_at->translatedFormat('j F Y'.__(', ').'H:i')]) }}</p>
         </div>
         <div class="flex flex-wrap gap-2">
             @if ($order->payment_method === 'card' && $order->payment_status === 'pending' && $order->status !== 'cancelled')
@@ -35,7 +35,7 @@
                     </span>
                     <span>
                         <span class="block font-semibold">{{ __('status.'.$step) }}</span>
-                        <span class="text-xs text-stone-500">{{ $at ? $at->translatedFormat('j M Y، H:i') : __('Pending') }}</span>
+                        <span class="text-xs text-stone-500">{{ $at ? $at->translatedFormat('j M Y'.__(', ').'H:i') : __('Pending') }}</span>
                     </span>
                 </li>
             @endforeach
@@ -73,7 +73,7 @@
             <div class="card p-5 text-sm">
                 <h2 class="mb-2 font-bold">{{ __('Shipping address') }}</h2>
                 <p>{{ $order->ship_recipient }} · <span dir="ltr">{{ $order->ship_phone }}</span></p>
-                <p class="text-stone-600">{{ $order->ship_city }}، {{ $order->ship_address }}</p>
+                <p class="text-stone-600">{{ $order->ship_city }}{{ __(', ') }}{{ $order->ship_address }}</p>
                 @if ($order->notes)<p class="mt-2 text-stone-500">{{ __('Notes') }}: {{ $order->notes }}</p>@endif
             </div>
         </aside>

@@ -3,6 +3,7 @@
 <html lang="{{ $multira->getCurrentLocale() }}" dir="{{ $multira->getCurrentLocaleDirection() }}">
 <head>
     <meta charset="utf-8">
+    <x-theme-script />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ __('Antika') }} — {{ __('Online bookstore') }}</title>
@@ -24,7 +25,7 @@
     <div class="flex flex-col items-center justify-center bg-paper px-6 py-10">
         <div class="mb-6 flex w-full max-w-md items-center justify-between lg:justify-end">
             <a href="{{ route('home') }}" class="lg:hidden"><x-logo /></a>
-            <x-lang-switch />
+            <div class="flex items-center gap-2"><x-theme-toggle /><x-lang-switch /></div>
         </div>
         <div class="card w-full max-w-md p-6 sm:p-8">
             {{ $slot }}

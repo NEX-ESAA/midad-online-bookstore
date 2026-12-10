@@ -23,7 +23,7 @@
 
             <div class="text-sm">
                 @if (! $book->inStock())
-                    <span class="badge bg-stone-800 text-white">{{ __('Out of stock') }}</span>
+                    <span class="badge bg-black/75 text-white">{{ __('Out of stock') }}</span>
                 @elseif ($book->isLowStock())
                     <span class="badge bg-amber-100 text-amber-800">{{ __('Only :count left', ['count' => $book->stock]) }}</span>
                 @else

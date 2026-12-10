@@ -3,6 +3,7 @@
 <html lang="{{ $multira->getCurrentLocale() }}" dir="{{ $multira->getCurrentLocaleDirection() }}">
 <head>
     <meta charset="utf-8">
+    <x-theme-script />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ isset($title) ? $title.' | ' : '' }}{{ __('Antika') }} — {{ __('Online bookstore') }}</title>
@@ -33,6 +34,7 @@
         </form>
 
         <nav class="ms-auto flex items-center gap-1 sm:gap-2" aria-label="{{ __('Account') }}">
+            <x-theme-toggle />
             <x-lang-switch class="hidden sm:inline-flex" />
             @auth
                 <a href="{{ route('wishlist.index') }}" class="relative rounded-lg p-2 hover:bg-stone-100" title="{{ __('Wishlist') }}">

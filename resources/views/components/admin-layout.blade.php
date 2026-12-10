@@ -22,6 +22,7 @@
 <html lang="{{ $multira->getCurrentLocale() }}" dir="{{ $multira->getCurrentLocaleDirection() }}">
 <head>
     <meta charset="utf-8">
+    <x-theme-script />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ? $title.' | ' : '' }}{{ __('Antika admin') }}</title>
@@ -71,7 +72,7 @@
             <a href="{{ route('home') }}" target="_blank" class="btn-primary btn-sm mt-3 w-full">{{ __('View store') }}</a>
         </div>
     </aside>
-    <div x-show="open" x-cloak x-transition.opacity @click="open = false" class="fixed inset-0 z-40 bg-gray-900/50 lg:hidden"></div>
+    <div x-show="open" x-cloak x-transition.opacity @click="open = false" class="fixed inset-0 z-40 bg-black/60 lg:hidden"></div>
 
     {{-- Content --}}
     <div class="relative flex min-w-0 flex-1 flex-col overflow-y-auto overflow-x-hidden">
@@ -85,6 +86,7 @@
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h4v-6h6v6h4V10"/></svg>
                     {{ __('View store') }}
                 </a>
+                <x-theme-toggle class="h-11 w-11" />
                 <div class="grid h-11 place-items-center rounded-full border border-gray-200 px-4 text-theme-sm"><x-lang-switch /></div>
                 <div class="relative" x-data="{ menu: false }" @click.outside="menu = false">
                     <button @click="menu = !menu" class="flex items-center gap-3 text-gray-700">

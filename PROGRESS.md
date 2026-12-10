@@ -46,3 +46,9 @@ Build log so work can resume after an interruption. Steps follow the approved pl
 - `admin.js` starts Alpine itself after `charts.js`: importing `app.js` instead made the bundler start Alpine before the chart helpers existed.
 - OrderSeeder adds 140 finished orders spread over the previous year (not for the demo customer), so the monthly chart has history.
 - Dates use Carbon's `ar_SY` locale in Arabic, so months read "كانون الأول", not "ديسمبر".
+
+## Rename to Antika and dark theme (2026-12-10, requested by the user)
+- Store name is "Antika", shown in Latin letters in both languages. Demo logins moved to @antika.test, order numbers to AN-. Internal identifiers (config/midad.php, MidadCharts, the project folder) keep the old name; nothing user-visible does.
+- Dark theme leaning burgundy: every palette in tailwind.config.js reads a CSS variable from resources/css/theme.css, and html.dark swaps the values, so no view needed dark: classes. Ink and brand have separate text and background variables (dark headers stay deep burgundy, text turns light). Toggle: <x-theme-toggle>, early script: <x-theme-script>; choice saved in localStorage, default follows the system. Charts read the same variables and redraw on theme change.
+- Not themed: the roles & permissions pages (the package ships its own inline CSS).
+- Seeder fix: Collection::shuffle() ignores its seed in Laravel 12, so seeded orders changed on every reseed; replaced with sortBy(mt_rand).

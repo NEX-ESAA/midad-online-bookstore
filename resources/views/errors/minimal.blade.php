@@ -2,6 +2,7 @@
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
+    <x-theme-script />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') — {{ __('Antika') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/brand/mark.svg') }}">
