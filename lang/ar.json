@@ -8,6 +8,7 @@
     ":count book|:count books": "{0} لا توجد كتب|{1} كتاب واحد|{2} كتابان|[3,10] :count كتب|[11,*] :count كتاباً",
     ":count copy|:count copies": "{0} لا نسخ|{1} نسخة واحدة|{2} نسختان|[3,10] :count نسخ|[11,*] :count نسخة",
     ":count left": "باقي :count",
+    ":count permission|:count permissions": "{1} صلاحية واحدة|{2} صلاحيتان|[3,10] :count صلاحيات|[11,*] :count صلاحية",
     ":count processing": ":count قيد التجهيز",
     ":count reviews awaiting approval": ":count مراجعات بانتظار الاعتماد",
     ":count review|:count reviews": "{0} لا توجد مراجعات|{1} مراجعة واحدة|{2} مراجعتان|[3,10] :count مراجعات|[11,*] :count مراجعة",

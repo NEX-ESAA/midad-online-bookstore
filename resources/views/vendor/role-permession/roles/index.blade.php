@@ -28,7 +28,7 @@
                     @foreach ($roles as $role)
                         <tr>
                             <td><strong>{{ $role->name }}</strong></td>
-                            <td>{{ $role->abilities_count }} set</td>
+                            <td>{{ trans_choice(':count permission|:count permissions', $role->abilities_count) }}</td>
                             <td>
                                 <div class="rp-actions">
                                     @canAbility('roles.update')

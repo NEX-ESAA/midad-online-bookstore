@@ -2,6 +2,7 @@
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
+    <x-theme-script />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', __('Roles')) — {{ __('Antika') }}</title>
@@ -148,6 +149,24 @@
             }
             .rp-choice { justify-content: flex-start; }
         }
+        /* Dark theme: same burgundy palette as resources/css/theme.css. */
+        html.dark {
+            color-scheme: dark;
+            --rp-bg: #161013; --rp-surface: #20171b; --rp-ink: #f3eef0; --rp-muted: #9a8a90; --rp-line: #30252a;
+            --rp-accent: #962f4c; --rp-accent-soft: #33161f; --rp-danger: #fca5a5; --rp-danger-soft: rgba(239, 68, 68, .15);
+            --rp-shadow: none;
+        }
+        html.dark body { background: radial-gradient(1200px 500px at 10% -10%, #33161f 0%, transparent 55%), var(--rp-bg); }
+        html.dark a, html.dark .rp-nav a:hover, html.dark .rp-nav a.is-active, html.dark .rp-choice:has(input:checked) { color: #dc8ea0; }
+        html.dark .rp-nav a:hover, html.dark .rp-nav a.is-active { border-color: #5e2035; }
+        html.dark :is(.rp-btn-secondary, .rp-choice, .rp-field input[type="text"], .rp-field input[type="search"]) { background: var(--rp-surface); color: var(--rp-ink); }
+        html.dark :is(.rp-group-title, .rp-chip) { background: #231a1e; }
+        html.dark .rp-alert { color: #6ee7b7; background: rgba(16, 185, 129, .12); border-color: #1f4d3d; }
+        html.dark :is(.rp-errors, .rp-btn-danger) { border-color: #5c2323; }
+        .rp-theme { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--rp-line); background: transparent; color: var(--rp-muted); cursor: pointer; display: inline-grid; place-items: center; }
+        .rp-theme:hover { color: var(--rp-ink); }
+        html.dark .rp-theme .sun, html:not(.dark) .rp-theme .moon { display: block; }
+        .rp-theme svg { display: none; width: 20px; height: 20px; }
     </style>
 </head>
 <body>
@@ -167,6 +186,12 @@
                     {{ __('Assign roles') }}
                 </a>
                 <a href="{{ route('admin.dashboard') }}">{{ __('Back to admin panel') }}</a>
+                {{-- No Alpine on these pages: a plain script toggles the theme. --}}
+                <button type="button" class="rp-theme" title="{{ __('Dark mode') }}" aria-label="{{ __('Dark mode') }}"
+                        onclick="const d = document.documentElement.classList.toggle('dark'); localStorage.setItem('theme', d ? 'dark' : 'light')">
+                    <svg class="moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+                    <svg class="sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>
+                </button>
             </nav>
         </header>
 

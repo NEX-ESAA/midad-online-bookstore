@@ -38,7 +38,7 @@
            class="fixed inset-y-0 start-0 z-50 flex w-[290px] flex-col overflow-y-auto border-e border-gray-200 bg-white px-5 transition-all duration-300 lg:static lg:translate-x-0 lg:rtl:translate-x-0">
         <div class="flex h-[76px] shrink-0 items-center" :class="collapsed ? 'lg:justify-center' : ''">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                <img src="{{ asset('images/brand/mark.svg') }}" alt="" class="h-10 w-10">
+                <img src="{{ asset('images/brand/mark.svg') }}" alt="" class="h-10 w-10 dark:hidden"><img src="{{ asset('images/brand/mark-dark.svg') }}" alt="" class="h-10 w-10 hidden dark:block">
                 <span :class="collapsed ? 'lg:hidden' : ''" class="leading-tight">
                     <span class="block text-xl font-bold text-gray-900">{{ __('Antika') }}</span>
                     <span class="block text-theme-xs text-gray-500">{{ __('Admin panel') }}</span>
