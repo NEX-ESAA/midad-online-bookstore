@@ -26,7 +26,7 @@ Build log so work can resume after an interruption. Steps follow the approved pl
 ## Notes
 - Multira `hideDefaultLocaleInURL = true` redirects `/en` back to `/` forever (the package compares against `app.locale`, which it has just changed). Using the package default instead: every page has a prefix, `/ar/...` or `/en/...`, and `/` redirects to `/ar` — same as balqis.
 - Browser testing: the Playwright MCP needs Google Chrome in `/opt/google/chrome`, and Chromium cannot start its sandbox on this machine (AppArmor user-namespace restriction). Running it without the sandbox was not allowed, so testing used, as the user allowed:
-  - 59 Laravel feature tests (`php artisan test`) covering every flow: search normalization, filters, cart, checkout (cash and card, declined card, stock running out), order cancellation and stock return, the admin status flow, reviews and moderation, wishlist, addresses, recommendations, permissions per role, deactivated accounts, both languages.
+  - 57 Laravel feature tests (`php artisan test`) covering every flow: search normalization, filters, cart, checkout (cash and card, declined card, stock running out), order cancellation and stock return, the admin status flow, reviews and moderation, wishlist, addresses, recommendations, permissions per role, deactivated accounts, both languages.
   - An HTTP crawl of 400 store pages in Arabic and English plus every image and script they load: no errors.
   - Firefox headless screenshots of the store and admin pages, checked by eye (RTL, fonts, covers).
 - Feature tests boot the app on a `/ar` request (`tests/TestCase.php`), because Multira reads the locale from the URL while it registers routes.

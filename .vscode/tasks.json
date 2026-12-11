@@ -1,0 +1,44 @@
+{
+    // Terminal > Run Task... (or Ctrl+Shift+P > "Tasks: Run Task")
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. إعداد المشروع (أول مرة فقط)",
+            "detail": "composer run setup: installs packages, creates the database with demo data, builds the frontend",
+            "type": "shell",
+            "command": "composer run setup",
+            "problemMatcher": []
+        },
+        {
+            "label": "2. تشغيل الموقع",
+            "detail": "php artisan serve, then open http://127.0.0.1:8000",
+            "type": "shell",
+            "command": "php artisan serve",
+            "isBackground": true,
+            "problemMatcher": [],
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "3. تشغيل الموقع مع تحديث الواجهة مباشرة",
+            "detail": "composer run dev: server + Vite, CSS/JS changes appear without rebuilding",
+            "type": "shell",
+            "command": "composer run dev",
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "4. تشغيل الاختبارات",
+            "type": "shell",
+            "command": "php artisan test",
+            "problemMatcher": [],
+            "group": "test"
+        },
+        {
+            "label": "5. إعادة البيانات التجريبية",
+            "detail": "php artisan migrate:fresh --seed (erases all data)",
+            "type": "shell",
+            "command": "php artisan migrate:fresh --seed",
+            "problemMatcher": []
+        }
+    ]
+}
